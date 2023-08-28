@@ -1,0 +1,99 @@
+<template>
+  <nuxt-link class="link" :to="`/${article.slug}`">
+    <article class="mini-content-card" @mouseover="colorBtn = true" @mouseleave="colorBtn = false">
+      <div class="mini-content-card-wrapper" role="img">
+        <img :src="article.image" alt="картинка" :class="{ scale: colorBtn }">
+      </div>
+      <section class="mini-content-card__content">
+        <time class="mini-content-card__content-date">{{ article.date }}</time>
+        <title class="mini-content-card__content-title">{{article.title}}</title>
+        <p class="mini-content-card__content-description">{{article.description}}</p>
+        <div class="mini-content-card-btn" role="button" :class="{'mini-content-card-btn-hover' : colorBtn}">Подробнее</div>
+      </section>
+    </article>
+  </nuxt-link>
+</template>
+
+<script>
+export default {
+  name: "mini-content-card",
+  props: {
+    article: Object
+  },
+  data: () => ({
+    colorBtn: false
+  }),
+}
+</script>
+
+<style scoped lang="scss">
+.mini-content-card {
+  display: flex;
+  background: white;
+  border-radius: 6px;
+  -webkit-box-shadow: 2px 2px 8px -2px rgba(34, 60, 80, 0.2);
+  -moz-box-shadow: 2px 2px 8px -2px rgba(34, 60, 80, 0.2);
+  box-shadow: 2px 2px 8px -2px rgba(34, 60, 80, 0.2);
+  padding: 16px 20px 16px 10px;
+  margin: 10px;
+  cursor: pointer;
+
+  &:hover {
+    -webkit-box-shadow: 2px 2px 8px 1px rgba(34, 60, 80, 0.2);
+    -moz-box-shadow: 2px 2px 8px 1px rgba(34, 60, 80, 0.2);
+    box-shadow: 2px 2px 8px 1px rgba(34, 60, 80, 0.2);
+
+  }
+
+  &-wrapper {
+    max-width: 170px;
+    max-height: 117px;
+    margin-right: 30px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  &__content {
+
+    &-date {
+      font-weight: 600;
+
+    }
+
+    &-title {
+      font-weight: 600;
+      font-size: 18px;
+      margin: 10px 0;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      display: -webkit-box;
+      overflow: hidden;
+      min-height: 40px;
+    }
+
+    &-description {
+      font-size: 16px;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      display: -webkit-box;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+  }
+
+  &-btn {
+    display: flex;
+    justify-content: right;
+
+    &-hover {
+      color: #e73d3d;
+      text-decoration: underline;
+      transition: 1.3s;
+    }
+  }
+
+
+}
+
+</style>

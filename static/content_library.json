@@ -1,0 +1,171 @@
+[
+  {
+    "id": 1,
+    "image": "https://enterprise.press/wp-content/uploads/2019/08/coding-1600px.jpg",
+    "title": "Как начать программировать",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-15",
+    "content": "Здесь текст статьи...",
+    "slug": "HowProgramming"
+  },
+  {
+    "id": 2,
+    "image": "https://u.9111s.ru/uploads/202302/04/af0ef8a853fd36d52d52cc8e88a4face.jpg",
+    "title": "Основы веб-разработки",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-20",
+    "content": "Здесь текст статьи...",
+    "slug": "1"
+  },
+  {
+    "id": 3,
+    "image": "https://www.shkolazhizni.ru/img/content/i239/239795_or.jpg",
+    "title": "Как начать программировать",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-15",
+    "content": "Здесь текст статьи...",
+    "slug": "2"
+  },
+  {
+    "id": 4,
+    "image": "https://mlbhd3paobkv.i.optimole.com/CrExtHM-NnN6JnR0/w:auto/h:auto/q:mauto/f:avif/https://estirecruitment.com/wp-content/uploads/2021/10/rs-243484-Unknown.png",
+    "title": "Основы веб-разработки",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-20",
+    "content": "Здесь текст статьи...",
+    "slug": "3"
+  },
+  {
+    "id": 5,
+    "image": "https://gas-kvas.com/uploads/posts/2023-01/1674032346_gas-kvas-com-p-risunki-na-temu-programmirovanie-24.jpg",
+    "title": "Как начать программировать",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-15",
+    "content": "Здесь текст статьи...",
+    "slug": "4"
+  },
+  {
+    "id": 6,
+    "image": "https://phonoteka.org/uploads/posts/2022-09/1663695158_1-phonoteka-org-p-programmist-fon-vkontakte-2.jpg",
+    "title": "Основы веб-разработки",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-20",
+    "content": "Здесь текст статьи...",
+    "slug": "5"
+  },
+  {
+    "id": 7,
+    "image": "https://static.tildacdn.com/tild3330-3466-4636-b138-336633666131/11.jpeg",
+    "title": "Как начать программировать",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-15",
+    "content": "Здесь текст статьи...",
+    "slug": "6"
+  },
+  {
+    "id": 8,
+    "image": "https://avatars.dzeninfra.ru/get-zen_doc/1860621/pub_5df6b90d433ecc00b17def4a_5df6b922fe289100b094e254/scale_1200",
+    "title": "Основы веб-разработки",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-20",
+    "content": "Здесь текст статьи...",
+    "slug": "7"
+  },
+  {
+    "id": 9,
+    "image": "https://topsov.com/wp-content/uploads/2023/01/2-programmirovanie-mozhet-stat-osnovnym-istochnikom-dohoda.jpg",
+    "title": "Как начать программировать",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-15",
+    "content": "Здесь текст статьи...",
+    "slug": "8"
+  },
+  {
+    "id": 10,
+    "image": "https://robodk.com/blog/wp-content/uploads/2022/02/male-programmer-writing-program-code-sitting-at-the-workplace-with-three-monitors-in-the-office.jpg",
+    "title": "Основы веб-разработки",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-20",
+    "content": "Здесь текст статьи...",
+    "slug": "9"
+  }
+,
+  {
+    "id": 11,
+    "image": "https://klike.net/uploads/posts/2022-09/1662370013_j-15.jpg",
+    "title": "Как начать программировать",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-15",
+    "content": "Здесь текст статьи...",
+    "slug": "10"
+  },
+  {
+    "id": 12,
+    "image": "https://fikiwiki.com/uploads/posts/2022-02/1644925794_10-fikiwiki-com-p-prikolnie-kartinki-pro-programmistov-10.jpg",
+    "title": "Основы веб-разработки",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-20",
+    "content": "Здесь текст статьи...",
+    "slug": "11"
+  },
+  {
+    "id": 13,
+    "image": "https://robodk.com/blog/wp-content/uploads/2022/02/male-programmer-writing-program-code-sitting-at-the-workplace-with-three-monitors-in-the-office.jpg",
+    "title": "Основы веб-разработки",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-20",
+    "content": "Здесь текст статьи...",
+    "slug": "12"
+  }
+,
+  {
+    "id": 14,
+    "image": "https://klike.net/uploads/posts/2022-09/1662370013_j-15.jpg",
+    "title": "Как начать программировать",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-15",
+    "content": "Здесь текст статьи...",
+    "slug": "13"
+  },
+  {
+    "id": 15,
+    "image": "https://fikiwiki.com/uploads/posts/2022-02/1644925794_10-fikiwiki-com-p-prikolnie-kartinki-pro-programmistov-10.jpg",
+    "title": "Основы веб-разработки",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-20",
+    "content": "Здесь текст статьи...",
+    "slug": "14"
+  },
+  {
+    "id": 16,
+    "image": "https://robodk.com/blog/wp-content/uploads/2022/02/male-programmer-writing-program-code-sitting-at-the-workplace-with-three-monitors-in-the-office.jpg",
+    "title": "Основы веб-разработки",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-20",
+    "content": "Здесь текст статьи...",
+    "slug": "15"
+  }
+,
+  {
+    "id": 17,
+    "image": "https://klike.net/uploads/posts/2022-09/1662370013_j-15.jpg",
+    "title": "Как начать программировать",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-15",
+    "content": "Здесь текст статьи...",
+    "slug": "16"
+  },
+  {
+    "id": 18,
+    "image": "https://fikiwiki.com/uploads/posts/2022-02/1644925794_10-fikiwiki-com-p-prikolnie-kartinki-pro-programmistov-10.jpg",
+    "title": "Основы веб-разработки",
+    "description": "    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, nam!",
+    "date": "2023-08-20",
+    "content": "Здесь текст статьи...",
+    "slug": "17"
+  }
+
+]
+
+
+
