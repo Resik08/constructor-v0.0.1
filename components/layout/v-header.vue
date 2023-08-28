@@ -2,22 +2,53 @@
   <header class="v-header ">
     <section class="container v-header__body">
       <h1 class="v-header__body-logo">My blog</h1>
-      <div @click="toggleViewMode" class="v-header__body-btn" role="button">
-        {{ $route.path !== '/' ? "К списку статей" : "Создать статью" }}
+      <div v-if="!g_modalCreate && !isToggleBtn">
+        <div  @click="toggleViewMode" class="v-header__body-btn" role="button">
+          {{ $route.path !== '/' ? "К списку статей" : "Открыть конструктор" }}
+        </div>
+      </div>
+      <div style="display:flex;" v-if="g_modalCreate && isToggleBtn">
+        <input v-if="isShowSearch" class="v-header__body-search" type="text" placeholder="Введите название или номер">
+        <div @click="isShowSearch = true" v-if="!isShowSearch" class="v-header__body-btn v-header__body-separator">Редактирование</div>
+        <div @click="closeConstruct" class="v-header__body-btn">Закрыть конструктор</div>
       </div>
     </section>
   </header>
 </template>
 
 <script>
+import {mapGetters, mapMutations} from "vuex";
 export default {
   name: "v-header",
   data: () => ({
-    isShow: false
+    isShow: false,
+    isShowSearch: false,
+    isToggleBtn: false
   }),
+  computed: {
+    ...mapGetters({
+      g_modalCreate: 'control/g_modalCreate'
+    })
+  },
   methods: {
+    ...mapMutations({
+      m_modalCreate: 'control/m_modalCreate',
+      m_isCloseConstructor: 'control/m_isCloseConstructor'
+    }),
     toggleViewMode() {
-      this.$route.path !== '/' ? this.$router.push('/') : this.isShow = !this.isShow
+      if (this.$route.path !== '/') {
+        this.$router.push('/')
+      }
+      else {
+        this.m_modalCreate(true)
+        this.m_isCloseConstructor(false)
+        this.isToggleBtn = true
+      }
+    },
+    closeConstruct() {
+      this.m_isCloseConstructor(true)
+      this.isShowSearch = false
+      this.isToggleBtn = false
     }
   }
 }
@@ -40,6 +71,19 @@ export default {
       font-size: 40px;
       font-weight: 500;
     }
+    &-search {
+     border-radius: 6px;
+      border: 1px solid grey;
+      padding: 10px;
+      background: transparent;
+      margin-right: 35px;
+      &:focus {
+        outline: none;
+      }
+      &::placeholder {
+        color: grey;
+      }
+    }
 
     &-btn {
       font-size: 14px;
@@ -55,7 +99,9 @@ export default {
         color: #0ea20e;
         transition: 1.3s;
       }
-
+    }
+    &-separator {
+      margin-right: 35px;
     }
   }
 

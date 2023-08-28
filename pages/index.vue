@@ -1,32 +1,28 @@
 <template>
   <main class="container">
     <div style="padding: 56px 0;">
-      <grid-splitter :articles="articles"/>
+      <grid-splitter/>
     </div>
+    <modal-create v-if='g_modalCreate'/>
   </main>
 </template>
 
 <script>
-/*import {mapGetters, mapMutations} from "vuex";*/
+import { mapGetters } from "vuex";
 import GridSplitter from "@/components/composite/grid-splitter.vue";
+import ModalCreate from "@/components/composite/modal/modal-create.vue";
 
 export default {
   name: 'index',
-  components: {GridSplitter},
-  data: () => ({
-    articles: [],
-  }),
-  mounted() {
-    this.fetchData()
+  components: {ModalCreate, GridSplitter},
+  data: () => ({}),
+  computed: {
+    ...mapGetters({
+      g_modalCreate: 'control/g_modalCreate',
+    }),
   },
-  methods: {
-    fetchData() {
-      this.$axios.get('content_library.json').then(({data}) => {
-        this.articles = data
-      })
-    },
-  }
-
+  mounted() {},
+  methods: {}
 };
 </script>
 

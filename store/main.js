@@ -2,13 +2,13 @@ export const state = () => ({
 
 })
 export const getters = {
-  g_isShowArticle: (state) => {
-    return state.isShowArticle
-  },
+/*  g_modalCreate: (state) => {
+    return state.modalCreate
+  },*/
+
 }
 export const mutations = {
-  m_isShowArticle(state, payload) {
-    state.isShowArticle = payload
-  },
-
+/*  m_modalCreate(state, payload) {
+    state.modalCreate = payload
+  },*/
 }

@@ -1,54 +1,74 @@
 <template>
   <section class="grid-splitter">
+
     <section class="grid-splitter-area">
-      <component v-for="(article, index) in featuredArticles"
+      <component v-for="(article, idx) in featuredArticles"
                  :key="article.id"
                  :article="article"
-                 :style="{ 'grid-area': 'id' + index }"
-                 :is="index === 0 ? 'fresh-article' : 'mini-content-card'"/>
+                 :style="{ 'grid-area': 'id' + idx }"
+                 :is="idx === 0 ? 'fresh-article' : 'mini-content-card'"/>
     </section>
 
     <section class="grid-splitter-grid">
-      <content-card v-for="article in otherArticles"
+      <content-card v-for="(article, idx) in paginateArticles"
                     :key="article.id"
                     :article="article"/>
     </section>
+
+    <template v-if="totalOtherArticles > articlesPerPage">
+      <pagination style="margin-top: 50px"
+        @prev="currentPage--"
+        @next="currentPage++"
+        :total-items="totalOtherArticles"
+        :items-per-page="articlesPerPage"
+        :current-page.sync="currentPage"
+      />
+    </template>
+
   </section>
 </template>
-
 <script>
-import ContentCard from "@/components/composite/cards/content-card.vue";
-import freshArticle from "@/components/composite/cards/fresh-article.vue";
-import miniContentCard from "@/components/composite/cards/mini-content-card.vue";
+import { mapActions, mapGetters } from 'vuex'
+import ContentCard from "@/components/composite/cards/content-card.vue"
+import freshArticle from "@/components/composite/cards/fresh-article.vue"
+import miniContentCard from "@/components/composite/cards/mini-content-card.vue"
+import Pagination from "@/components/composite/pagination.vue";
 
 export default {
   name: "grid-splitter",
-  components: {ContentCard, freshArticle, miniContentCard},
+  components: {Pagination, ContentCard, freshArticle, miniContentCard},
   data: () => ({
-    articles: [],
+    currentPage: 1,
+    articlesPerPage: 3,
   }),
-
   computed: {
+    ...mapGetters({
+      g_articles: 'articles/g_articles'
+    }),
     featuredArticles() {
-      return this.articles.slice(0, 4);
+      return this.g_articles.slice(0, 4)
     },
     otherArticles() {
-      return this.articles.slice(4);
+      return this.g_articles.slice(4)
     },
+    paginateArticles() {
+      const start = (this.currentPage - 1) * this.articlesPerPage
+      const end = this.currentPage * this.articlesPerPage
+      return this.otherArticles.slice(start, end)
+    },
+    totalOtherArticles() {
+      return this.otherArticles.length
+    },
+
   },
   mounted() {
-    this.fetchData()
+    this.a_uploadArticles()
   },
   methods: {
-    fetchData() {
-      this.$axios.get('content_library.json').then(({data}) => {
-        this.articles = data
-      })
-    },
-
+    ...mapActions({
+      a_uploadArticles: 'articles/a_uploadArticles'
+    }),
   }
-
-
 }
 </script>
 

@@ -1,0 +1,154 @@
+<template>
+  <div class="modal-container">
+    <template v-if="!isShowModal">
+      <div class="modal-container-right" :class='{"modal-container-right-close" : reverseAnimation}'/>
+      <div class="modal-container-left" :class='{"modal-container-left-close" : reverseAnimation}'/>
+    </template>
+    <template v-if="isShowModal">
+      <div class="modal-container__content">
+        <create-article style="margin-top: 50px"/>
+      </div>
+    </template>
+  </div>
+
+</template>
+
+<script>
+import {mapGetters, mapMutations} from "vuex";
+import CreateArticle from "@/components/constructor/modules/create-article.vue";
+
+export default {
+  components: {CreateArticle},
+  data() {
+    return {
+      isShowModal: false,
+      reverseAnimation: false,
+    };
+  },
+  computed: {
+    ...mapGetters({
+      g_modalCreate: 'control/g_modalCreate',
+      g_isCloseConstructor: 'control/g_isCloseConstructor'
+    })
+  },
+  created() {
+    setTimeout(() => {
+      this.isShowModal = true;
+    }, 1000);
+  },
+  watch: {
+    g_isCloseConstructor(newValue) {
+      if (newValue === true) {
+        this.closeModal()
+      }
+    }
+  },
+  methods: {
+    ...mapMutations({
+      m_modalCreate: 'control/m_modalCreate'
+    }),
+    closeModal() {
+      this.isShowModal = false
+      this.reverseAnimation = true
+      const delay = async (ms) => await new Promise(resolve => setTimeout(resolve, ms))
+      delay(600).then(() => this.m_modalCreate(false))
+
+    }
+  }
+};
+</script>
+
+<style scoped lang="scss">
+.modal-container {
+  position: fixed;
+  top: 88px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+
+  &-right {
+    background: #dec5c5;
+    width: 100%;
+    position: relative;
+    animation-name: for-right;
+    transition: 0.4s;
+    animation-duration: 0.6s;
+    height: 100%;
+    animation-timing-function: linear;
+
+    &-close {
+      animation-name: for-right-close;
+      transition: 0.4s;
+      animation-duration: 0.6s;
+      animation-timing-function: linear;
+    }
+  }
+
+  &-left {
+    position: relative;
+    width: 100%;
+    animation-name: for-left;
+    transition: 0.4s;
+    animation-duration: 0.6s;
+    background: #dec5c5;
+    height: 100%;
+    animation-timing-function: linear;
+
+    &-close {
+      animation-name: for-left-close;
+      transition: 0.4s;
+      animation-duration: 0.6s;
+      animation-timing-function: linear;
+    }
+  }
+
+  &__content {
+    position: relative;
+    width: 100%;
+    background: #dec5c5;
+    height: 100%;
+    transition: 0.2s;
+  }
+}
+
+@keyframes for-left {
+  from {
+    right: -50%;
+  }
+  to {
+    right: 0;
+  }
+}
+
+@keyframes for-right {
+  from {
+    left: -50%;
+  }
+  to {
+    left: 0;
+  }
+}
+
+@keyframes for-left-close {
+  from {
+    right: 0;
+  }
+  to {
+    right: -50%;
+  }
+}
+
+@keyframes for-right-close {
+  from {
+    left: 0;
+  }
+  to {
+    left: -50%;
+  }
+}
+
+</style>
