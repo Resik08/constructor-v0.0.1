@@ -16,6 +16,7 @@ export default {
     ],
     link: [
       {rel: 'icon', type: 'image/x-icon', href: '/favicon.ico'},
+      { rel: 'stylesheet', href: 'https://cdn.ckeditor.com/4.16.0/standard/ckeditor.css' },
       {
         rel: "stylesheet",
         type: "text/css",

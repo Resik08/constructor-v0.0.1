@@ -1,7 +1,7 @@
 <template>
   <nuxt-link class="link" :to="`/${article.slug}`">
     <article class="fresh-article fresh-article-wrapper" @mouseover="colorBtn = true" @mouseleave="colorBtn = false">
-      <img :src="article.image" alt="картинка" :class="{ scale: colorBtn }">
+      <img class="img" :src="article.image" alt="картинка" :class="{ scale: colorBtn }">
       <div class="fresh-article-gradient" role="presentation"/>
       <section class="fresh-article__content">
         <time class="fresh-article__content-date">{{ article.date }}</time>

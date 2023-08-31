@@ -2,7 +2,7 @@
   <nuxt-link class="link" :to="`/${article.slug}`">
     <article class="mini-content-card" @mouseover="colorBtn = true" @mouseleave="colorBtn = false">
       <div class="mini-content-card-wrapper" role="img">
-        <img :src="article.image" alt="картинка" :class="{ scale: colorBtn }">
+        <img class="img" :src="article.image" alt="картинка" :class="{ scale: colorBtn }">
       </div>
       <section class="mini-content-card__content">
         <time class="mini-content-card__content-date">{{ article.date }}</time>
@@ -38,6 +38,7 @@ export default {
   margin: 10px;
   cursor: pointer;
 
+
   &:hover {
     -webkit-box-shadow: 2px 2px 8px 1px rgba(34, 60, 80, 0.2);
     -moz-box-shadow: 2px 2px 8px 1px rgba(34, 60, 80, 0.2);
@@ -54,7 +55,7 @@ export default {
   }
 
   &__content {
-
+  width: 100%;
     &-date {
       font-weight: 600;
 

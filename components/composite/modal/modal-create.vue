@@ -4,9 +4,17 @@
       <div class="modal-container-right" :class='{"modal-container-right-close" : reverseAnimation}'/>
       <div class="modal-container-left" :class='{"modal-container-left-close" : reverseAnimation}'/>
     </template>
-    <template v-if="isShowModal">
-      <div class="modal-container__content">
-        <create-article style="margin-top: 50px"/>
+    <template  v-if="isShowModal">
+      <div class="modal-container__content" >
+      <div style="max-height: 90%; overflow-y: auto">
+        <div class="container" style="margin-top: 25px">
+          <div style="font-size: 28px;margin-bottom: 20px; font-weight: 600; text-align: center">
+            {{!g_isShowEdit ? 'Режим создания статьи': 'Режим редактирования статьи'}}</div>
+          <create-article v-if="!g_isShowEdit" @close="closeModal"/>
+          <edit-article v-if="g_isShowEdit"/>
+
+        </div>
+      </div>
       </div>
     </template>
   </div>
@@ -16,9 +24,10 @@
 <script>
 import {mapGetters, mapMutations} from "vuex";
 import CreateArticle from "@/components/constructor/modules/create-article.vue";
+import EditArticle from "@/components/constructor/modules/edit-article.vue";
 
 export default {
-  components: {CreateArticle},
+  components: {EditArticle, CreateArticle},
   data() {
     return {
       isShowModal: false,
@@ -28,7 +37,8 @@ export default {
   computed: {
     ...mapGetters({
       g_modalCreate: 'control/g_modalCreate',
-      g_isCloseConstructor: 'control/g_isCloseConstructor'
+      g_isCloseConstructor: 'control/g_isCloseConstructor',
+      g_isShowEdit: 'control/g_isShowEdit'
     })
   },
   created() {
@@ -45,9 +55,11 @@ export default {
   },
   methods: {
     ...mapMutations({
-      m_modalCreate: 'control/m_modalCreate'
+      m_modalCreate: 'control/m_modalCreate',
+      m_isCloseConstructor: 'control/m_isCloseConstructor'
     }),
     closeModal() {
+      this.m_isCloseConstructor(true)
       this.isShowModal = false
       this.reverseAnimation = true
       const delay = async (ms) => await new Promise(resolve => setTimeout(resolve, ms))
@@ -64,11 +76,12 @@ export default {
   top: 88px;
   left: 0;
   width: 100%;
+
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 999;
+  z-index: 9;
 
   &-right {
     background: #dec5c5;
@@ -107,10 +120,10 @@ export default {
   }
 
   &__content {
-    position: relative;
+   position: relative;
     width: 100%;
     background: #dec5c5;
-    height: 100%;
+     height: 100%;
     transition: 0.2s;
   }
 }
@@ -151,4 +164,7 @@ export default {
   }
 }
 
+::-webkit-scrollbar {
+  width: 0;
+}
 </style>

@@ -5,7 +5,7 @@
         <h2 class="content-card__body-title">{{ article.title }}</h2>
         <p class="content-card__body-description">{{ article.description }}</p>
         <div class="content-card__body-wrapper" role="img">
-          <img :src="article.image" alt="картинка" :class="{ scale: colorBtn }">
+          <img class="img" :src="article.image" alt="картинка" :class="{ scale: colorBtn }">
         </div>
         <footer class="content-card__footer">
           <time class="content-card__footer-date">{{ article.date }}</time>
@@ -77,7 +77,8 @@ export default {
 
     &-wrapper {
       overflow: hidden;
-      max-height: 290px;
+      height: 290px;
+      width: 440px;
       margin-bottom: 15px;
     }
 
@@ -95,6 +96,7 @@ export default {
     &-btn {
       font-size: 18px;
       cursor: pointer;
+      text-align: right;
 
 
       font-weight: 600;
