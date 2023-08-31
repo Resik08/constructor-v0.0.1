@@ -21,25 +21,43 @@
         </div>
 
 
-
         <div class="chunk-preview-grid">
 
-          <div @click="rrr(columnIndex)" style="border: 1px solid; min-height: 150px" v-for="(column, columnIndex) in chunkLocal.columns"
+          <div v-for="(column, columnIndex) in chunkLocal.columns"
                :class="getColumnsClass(chunkLocal.columnCount, columnIndex)">
-               <div style="display:flex; justify-content: center; align-items: center" v-if="column.length<3">Начать заполнение</div>
-            <div style="position: relative ; "
+
+            <div style="position: relative;"
                  v-for="(plugin, pluginIndex) in column"
                  :class="getPluginsClass(plugin.type, chunkLocal.columnCount, columnIndex)">
 
+
+              <template   v-if="plugin.type === 'img'">
+                <img  class="img" :src="plugin.data" alt="">
+              </template>
+
+
             </div>
+            <div class="g-pos-1-12"  @click="addPlugin(columnIndex)" v-if="column.length<2 "
+                  style="border: 1px solid; cursor: pointer; min-height: 150px; display:flex; justify-content: center; align-items: center">
+              <div>Начать заполнение</div>
+            </div>
+
+
+            <!--кнопка добавления-->
+
           </div>
+
         </div>
       </div>
 
     </template>
 
 
-    <modal-plugins v-if="isShowModalPlugins" @close="isShowModalPlugins=false"/>
+    <modal-plugins v-if="isShowModalPlugins"
+                   :columnIndex="indexColumn"
+                   :columnCount="chunkLocal.columnCount"
+                   @pluginTransfer="addInChunk($event)"
+                   @close="isShowModalPlugins=false"/>
 
   </div>
 </template>
@@ -59,6 +77,7 @@ export default {
   },
   data: () => ({
     isShowModalPlugins: false,
+    indexColumn: null,
     options: [
       {id: 1, label: '1 колонка'},
       {id: 2, label: '2 колонки'}
@@ -79,11 +98,15 @@ export default {
 
   },
   methods: {
-    rrr(columnIndex) {
-      console.log(columnIndex)
+    addPlugin(columnIndex) {
+      this.indexColumn = columnIndex
+      this.isShowModalPlugins = true
+    },
+    addInChunk(event) {
+      this.chunkLocal.columns[this.indexColumn].push(event)
+      console.log(this.chunkLocal)
     },
     handleColumnCountChange() {
-      console.log('выбран', this.chunkLocal.columnCount);
       this.chunkLocal.columns = [];
       if (this.chunkLocal.columnCount === 1) {
         this.chunkLocal.columns.push([]);
@@ -92,12 +115,12 @@ export default {
         this.chunkLocal.columns.push([]);
       }
 
-  },
+    },
 
     getColumnsClass(columnCount, columnIndex) {
       let columnClass = {
-        'grid-column-2': columnCount === 2,
-        'grid-column-1': columnCount === 1,
+        'chunk-preview-grid-column-2': columnCount === 2,
+        'chunk-preview-grid-column-1': columnCount === 1,
         'g-pos-1-12': columnCount === 1,
         'g-pos-1-6': columnCount === 2 && columnIndex === 0,
         'g-pos-7-6': columnCount === 2 && columnIndex === 1,
@@ -106,6 +129,7 @@ export default {
       return columnClass
     },
     getPluginsClass(type, cCount, cIndex) {
+      console.log(type, cCount, cIndex)
       let pluginsClass = {
         // одна колонка
         'g-pos-1-12': (type === 'img' || type === 'slider') && cCount === 1,
@@ -114,14 +138,15 @@ export default {
         // две колонки - слева
         'g-pos-3-3': (type === 'title' || type === 'text' || type === 'list') && cCount === 2 && cIndex === 0,
         'g-pos-2-5': type === 'img' && cCount === 2 && cIndex === 0,
+        'g-pos-1-6': type === 'btn' && cCount === 2 && cIndex === 0,
         // две колонки - справа
         'g-pos-1-5': type === 'img' && cCount === 2 && cIndex === 1,
+        'g-pos-7-6': type === 'btn' && cCount === 2 && cIndex === 1,
         'g-pos-2-4': (type === 'title' || type === 'text' || type === 'list') && cCount === 2 && cIndex === 1,
       }
-
-      // this.hardResetKey++
-
+      console.log(pluginsClass)
       return pluginsClass
+
     }
   }
 

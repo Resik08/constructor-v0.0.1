@@ -4,9 +4,9 @@
       <div @click="$emit('close')" style="display:flex; justify-content: right; cursor: pointer; margin-left: auto">X</div>
      <div style="display: flex;">
        <div>
-         <div class="modal-plugins-body__menu" @click="changeType = controller.type"
+         <div class="modal-plugins-body__menu" @click="changePlugin(controller)"
               v-for="controller in controllers" :key="controller.id">
-           <div class="modal-plugins-body__menu-point">
+           <div class="modal-plugins-body__menu-point" :class="{'modal-plugins-body__menu-point-disable': controller.id === 4 && columnCount > 1}">
              <div > {{ controller.title }}</div>
              <div style="font-size: 12px; color: #777777; margin-top: 10px">{{ controller.description }}</div>
            </div>
@@ -22,7 +22,10 @@
              <!-- дропзона для изображения-->
              <div style=" height: 290px" v-if="changeType === 'img'" @drop="handleFileDrop"
                   @dragover.prevent @dragenter.prevent @dragleave.prevent>
-               <div>Ссылка на изображение или перетащите изображение в это окно</div>
+              <div style="display:flex; justify-content: space-between; align-items: center">
+                <div>Ссылка на изображение или перетащите изображение в это окно</div>
+                <div @click="addPlugins">Добавить изображение</div>
+              </div>
                <input class="modal-plugins-input" type="text" placeholder="https://...." v-model="urlImage">
                <div v-if="urlImage ||baseImage" style="max-width: 400px; max-height: 400px; margin: 30px 0">
                  <img class="img" :src="urlImage ? urlImage : baseImage">
@@ -67,6 +70,10 @@
 <script>
 export default {
   name: "modal-plugins",
+  props: {
+    columnIndex: Number,
+    columnCount: Number
+  },
   data: () => ({
     amount: 3,
     controllers: [
@@ -81,6 +88,7 @@ export default {
     baseImage: '',
     urlImages: [],
     baseImages: [],
+    plugin: {}
 
   }),
   computed: {
@@ -92,6 +100,22 @@ export default {
     }
   },
   methods: {
+    changePlugin(controller) {
+      if (this.columnCount < 2 || controller.type !== 'slider') {
+        this.changeType = controller.type;
+      }
+    },
+    addPlugins() {
+      if (this.changeType === 'img') {
+        this.$set(this.plugin, 'data', this.urlImage ? this.urlImage : this.baseImage)
+      }
+      this.$set(this.plugin, 'type', this.changeType)
+      console.log(this.plugin)
+      this.$emit('pluginTransfer', this.plugin)
+      this.$emit('close')
+
+
+    },
     async handleFilesDrop(event) {
       event.preventDefault();
       const files = event.dataTransfer.files;
@@ -153,6 +177,13 @@ export default {
         &:hover {
           color: #39c407;
         }
+        &-disable {
+          color: red;
+          &:hover {
+            color: red;
+          }
+        }
+
       }
     }
   }
