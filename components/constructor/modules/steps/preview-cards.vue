@@ -1,9 +1,9 @@
 <template>
   <div class="preview-cards">
     <div class="preview-cards-grid-area">
-      <fresh-article :style="{ 'grid-area': 'id0' }" :article="article"/>
-      <mini-content-card :style="{ 'grid-area': 'id1'}" :article="article"/>
-      <content-card :style="{ 'grid-area': 'id2'}" :article="article"/>
+      <fresh-article is-model :style="{ 'grid-area': 'id0' }" :article="article"/>
+      <mini-content-card is-model :style="{ 'grid-area': 'id1'}" :article="article"/>
+      <content-card is-model :style="{ 'grid-area': 'id2'}" :article="article"/>
     </div>
     <div class="preview-cards__control">
       <div @click="$emit('nextStep', 'back')" class="preview-cards__control-btn preview-cards__control-btn-blue">Назад к редактированию</div>

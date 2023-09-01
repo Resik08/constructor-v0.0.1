@@ -11,7 +11,7 @@ export const mutations = {
     state.articles = payload
   },
   m_addNewArticle(state, newArticle) {
-    state.articles.push(newArticle)
+    state.articles.unshift(newArticle)
   }
 }
 export const actions = {

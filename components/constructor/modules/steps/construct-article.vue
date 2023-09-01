@@ -3,14 +3,13 @@
     <div class="construct-article-chunks" >
        <div v-for='(chunk, chunkIndex) in article.chunks'>
          <chunk-preview  v-if="start"
+                         :is-mode-edit="true"
                          :key='chunkIndex'
                          :chunk="chunk"
                          :indexChunk="chunkIndex"
          />
        </div>
     </div>
-    <pre>{{ article }}</pre>
-
     <div v-if="g_isAddChunk" @click="addNewChunk" class="construct-article__add">
       <div style="text-align: center">
         <div class="construct-article__add-title">
@@ -19,14 +18,17 @@
         <div class="construct-article__add-description">Нажмите в любую точку этой области</div>
       </div>
     </div>
+    <div style="display:flex; justify-content: right">
 
+      <div @click="addArticles()" v-if="article.chunks.length > 2" >Завершить статью</div>
+    </div>
 
   </div>
 </template>
 
 <script>
 import ChunkPreview from "@/components/constructor/chunk-preview.vue";
-import { mapGetters, mapMutations } from 'vuex'
+import { mapActions, mapGetters, mapMutations } from 'vuex'
 
 export default {
   name: "construct-article",
@@ -52,7 +54,8 @@ export default {
         date: this.article.date,
         title: this.article.title,
         description: this.article.description,
-        image: this.article.image
+        image: this.article.image,
+        variant: this.article.variant
       };
       this.$set(this.article, 'chunks', [obj]);
     }
@@ -61,6 +64,10 @@ export default {
   methods: {
     ...mapMutations({
       m_isAddChunk: 'constructor/m_isAddChunk',
+      m_isCloseConstructor: 'control/m_isCloseConstructor',
+    }),
+    ...mapActions({
+      a_addArticle: 'articles/a_addArticle'
     }),
     addNewChunk() {
 
@@ -72,6 +79,11 @@ export default {
       this.start = true
 
 
+    },
+    addArticles() {
+      this.a_addArticle(this.article)
+      this.m_isCloseConstructor(true)
+      this.m_isAddChunk(true)
     }
   }
 }

@@ -22,7 +22,7 @@
       </div>
 
     </div>
-    <modal-preview v-if="!variant" @variant="changeArt($event)"/>
+    <modal-preview v-if="!variant && isModeEdit" @variant="changeArt($event)"/>
   </div>
 </template>
 
@@ -35,20 +35,31 @@ export default {
   components: {ModalPreview},
   props: {
     date: String,
+    variantChunk: Number,
     title: String,
     description: String,
     image: String,
+    isModeEdit: {
+      type: Boolean,
+      default: false
+    }
   },
   data:()=> ({
     height: 500,
     variant: null
   }),
+  mounted() {
+    if (this.variantChunk) {
+      this.variant = this.variantChunk
+    }
+  },
   methods: {
     ...mapMutations({
       m_isAddChunk: 'constructor/m_isAddChunk',
     }),
      changeArt(event) {
       this.variant = event
+       this.$emit('var', this.variant)
       this.m_isAddChunk(true)
     }
   }

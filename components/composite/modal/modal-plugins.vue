@@ -15,7 +15,10 @@
        </div>
        <div style="border: 1px solid #777777; width: 100%; padding: 10px;  margin: 5px 0  5px 30px;">
          <template v-if="changeType === 'title' || changeType === 'text' || changeType === 'list'">
-           текстовый редактор
+            <div @click="addPlugins" style="text-align: right">Добавить текст в блок</div>
+           <div style="height: 99%; overflow-y: auto" >
+             <quill-editor :key="resetHardKey" v-model="content" :options="editorOptions" :value="content" @input="$emit('text', $event.target)"/>
+           </div>
          </template>
          <template v-else>
            <div style="max-height: 99%; overflow-y: auto">
@@ -68,14 +71,32 @@
 </template>
 
 <script>
+import { quillEditor } from 'vue-quill-editor';
+import 'quill/dist/quill.core.css';
+import 'quill/dist/quill.snow.css';
+import 'quill/dist/quill.bubble.css';
+
 export default {
   name: "modal-plugins",
+  components: {quillEditor,},
   props: {
     columnIndex: Number,
     columnCount: Number
   },
   data: () => ({
+    editorOptions: {
+      modules: {
+        toolbar: [
+          ['bold', 'italic', 'underline', 'strike'],
+          ['blockquote', 'code-block'],
+          [{ list: 'ordered' }, { list: 'bullet' }],
+          [{ header: [1, 2, 3, 4, 5, 6, false] }],
+          ['link'],
+        ],
+      },
+    },
     amount: 3,
+    resetHardKey: 0,
     controllers: [
       {id: 1, title: 'Заголовок', type: 'title'},
       {id: 2, title: 'Текст', type: 'text'},
@@ -84,6 +105,7 @@ export default {
       {id: 5, title: 'Нумерованный список', type: 'list'},
     ],
     changeType: '',
+    content: '',
     urlImage: '',
     baseImage: '',
     urlImages: [],
@@ -104,13 +126,16 @@ export default {
       if (this.columnCount < 2 || controller.type !== 'slider') {
         this.changeType = controller.type;
       }
+      this.resetHardKey++
     },
     addPlugins() {
       if (this.changeType === 'img') {
         this.$set(this.plugin, 'data', this.urlImage ? this.urlImage : this.baseImage)
       }
+      else if (this.changeType === 'title' || this.changeType === 'text') {
+        this.$set(this.plugin, 'data', this.content)
+      }
       this.$set(this.plugin, 'type', this.changeType)
-      console.log(this.plugin)
       this.$emit('pluginTransfer', this.plugin)
       this.$emit('close')
 
@@ -160,7 +185,7 @@ export default {
 
     background: white;
     border-radius: 6px;
-    min-width: 1400px;
+    width: 1400px;
     max-height: 500px;
 
     &__menu {

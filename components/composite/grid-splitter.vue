@@ -45,6 +45,7 @@ export default {
     ...mapGetters({
       g_articles: 'articles/g_articles'
     }),
+
     featuredArticles() {
       return this.g_articles.slice(0, 4)
     },

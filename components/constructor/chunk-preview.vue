@@ -1,14 +1,17 @@
 <template>
   <div class="chunk-preview">
     <start-chunk v-if="indexChunk === 0"
+                 :is-mode-edit="isModeEdit"
                  :date="chunk.date"
+                 :variant-chunk="chunk.variant"
                  :image="chunk.image"
                  :title="chunk.title"
-                 :description="chunk.description"/>
+                 :description="chunk.description"
+                 @var="chunk.variant = $event"/>
 
     <template v-else>
-      <div style=" border: 1px dotted; padding: 40px">
-        <div>
+      <div style=" border: 1px dotted; padding: 40px" :style="borderStyle">
+        <div v-if="chunkLocal.isNew">
           <div style="font-size: 20px;text-align: center; color: #777777; margin-bottom: 20px">Формируем новый блок
           </div>
           <div style="display:flex; justify-content: center">
@@ -19,8 +22,6 @@
             </label>
           </div>
         </div>
-
-
         <div class="chunk-preview-grid">
 
           <div v-for="(column, columnIndex) in chunkLocal.columns"
@@ -30,6 +31,11 @@
                  v-for="(plugin, pluginIndex) in column"
                  :class="getPluginsClass(plugin.type, chunkLocal.columnCount, columnIndex)">
 
+              <div class="pl-title" v-if="plugin.type === 'title'">
+                <div v-html="plugin.data"/>
+              </div>
+
+              <div class="pl-text" v-if="plugin.type === 'text'" v-html="plugin.data"/>
 
               <template   v-if="plugin.type === 'img'">
                 <img  class="img" :src="plugin.data" alt="">
@@ -37,17 +43,20 @@
 
 
             </div>
-            <div class="g-pos-1-12"  @click="addPlugin(columnIndex)" v-if="column.length<2 "
+            <!--кнопка добавления-->
+            <div   class="g-pos-1-12"  @click="addPlugin(columnIndex)" v-if="column.length<2 && chunkLocal.isNew "
                   style="border: 1px solid; cursor: pointer; min-height: 150px; display:flex; justify-content: center; align-items: center">
               <div>Начать заполнение</div>
             </div>
 
-
-            <!--кнопка добавления-->
-
           </div>
 
         </div>
+        <div  v-if="chunkLocal.isNew && chunkLocal.columns.length">
+          <div   @click="finishTheBlock" v-if="chunkLocal.columnCount === 1 ? chunkLocal.columns[0].length : chunkLocal.columns[0].length && chunkLocal.columns[1].length"
+                 style="text-align: right" >Завершить блок</div>
+        </div>
+
       </div>
 
     </template>
@@ -67,6 +76,7 @@
 import StartChunk from "@/components/constructor/modules/tools/start-chunk.vue";
 import ModalPlugins from "@/components/composite/modal/modal-plugins.vue";
 import ModalPreview from "@/components/composite/modal/modal-preview.vue";
+import { mapMutations } from "vuex";
 
 export default {
   name: "chunk-preview",
@@ -74,6 +84,10 @@ export default {
   props: {
     chunk: Object,
     indexChunk: Number,
+    isModeEdit: {
+      type: Boolean,
+      default: false
+    }
   },
   data: () => ({
     isShowModalPlugins: false,
@@ -86,11 +100,19 @@ export default {
     editMode: false,
     selectedOption: ''
   }),
+  computed: {
+    borderStyle() {
+      return {
+        border: this.chunkLocal.isNew ? '1px dotted' : 'none',
+      };
+    },
+  },
   mounted() {
     if (this.chunk) {
       this.chunkLocal = this.chunk
       if (!this.chunkLocal.columns && this.indexChunk > 0) {
         this.$set(this.chunkLocal, 'columns', [])
+        this.$set(this.chunkLocal, 'isNew', true)
       }
 
     }
@@ -98,6 +120,9 @@ export default {
 
   },
   methods: {
+    ...mapMutations({
+      m_isAddChunk: 'constructor/m_isAddChunk',
+    }),
     addPlugin(columnIndex) {
       this.indexColumn = columnIndex
       this.isShowModalPlugins = true
@@ -115,6 +140,10 @@ export default {
         this.chunkLocal.columns.push([]);
       }
 
+    },
+    finishTheBlock() {
+      this.chunkLocal.isNew = false
+      this.m_isAddChunk(true)
     },
 
     getColumnsClass(columnCount, columnIndex) {
@@ -189,11 +218,27 @@ export default {
     3 3, 3 4, 3 8,
     4 1, 4 6,
     7 5, 7 6;
+
     @each $start, $countColumn in $gspan {
       .g-pos-#{$start}-#{$countColumn} {
         grid-column: $start / span $countColumn;
       }
     }
   }
+}
+.pl-text {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #1F1F1F;
+
+}
+.pl-title {
+  position: relative;
+  font-weight: 700;
+  font-size: 28px;
+  color: #1F1F1F;
+  line-height: 36px;
+
 }
 </style>

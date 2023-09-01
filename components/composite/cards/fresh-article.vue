@@ -1,5 +1,5 @@
 <template>
-  <nuxt-link class="link" :to="`/${article.slug}`">
+  <nuxt-link class="link" :to="!isModel ?`/${article.slug}` : '#'">
     <article class="fresh-article fresh-article-wrapper" @mouseover="colorBtn = true" @mouseleave="colorBtn = false">
       <img class="img" :src="article.image" alt="картинка" :class="{ scale: colorBtn }">
       <div class="fresh-article-gradient" role="presentation"/>
@@ -20,7 +20,11 @@ export default {
     colorBtn: false
   }),
   props: {
-    article: Object
+    article: Object,
+    isModel: {
+      type: Boolean,
+      default: false
+    }
   }
 }
 </script>

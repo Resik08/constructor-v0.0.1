@@ -1,5 +1,5 @@
 <template>
-  <nuxt-link class="link" :to="`/${article.slug}`">
+  <nuxt-link class="link" :to="!isModel ?`/${article.slug}` : '#'">
     <article class="mini-content-card" @mouseover="colorBtn = true" @mouseleave="colorBtn = false">
       <div class="mini-content-card-wrapper" role="img">
         <img class="img" :src="article.image" alt="картинка" :class="{ scale: colorBtn }">
@@ -18,7 +18,11 @@
 export default {
   name: "mini-content-card",
   props: {
-    article: Object
+    article: Object,
+    isModel: {
+      type: Boolean,
+      default: false
+    }
   },
   data: () => ({
     colorBtn: false

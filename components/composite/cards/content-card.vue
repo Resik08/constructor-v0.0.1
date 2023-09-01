@@ -1,5 +1,5 @@
 <template>
-  <nuxt-link class="link" :to="`/${article.slug}`">
+  <nuxt-link class="link" :to="!isModel ?`/${article.slug}` : '#'">
     <article class="content-card" @mouseover="colorBtn = true" @mouseleave="colorBtn = false">
       <section class="content-card__body">
         <h2 class="content-card__body-title">{{ article.title }}</h2>
@@ -23,6 +23,10 @@ export default {
   name: "content-card",
   props: {
     article: Object,
+    isModel: {
+      type: Boolean,
+      default: false
+    }
   },
   data: () => ({
     colorBtn: false

@@ -1,27 +1,34 @@
 <template>
   <main class="container">
-    <div> {{ $route.params.articleSlug }}</div>
+    <div v-if="article && Object.keys(article).find(el => el === 'chunks')">
+      <div v-for='(chunk, indexChunk) in article.chunks'>
 
-    <template v-if="article">
+        <start-chunk v-if="indexChunk === 0"
+                     :is-mode-edit="false"
+                     :date="article.date"
+                     :variant-chunk="article.variant"
+                     :image="article.image"
+                     :title="article.title"
+                     :description="article.description"/>
 
-      <pre>article: {{ article }}</pre>
 
-      <br>
+        <chunk-preview v-if="indexChunk > 0"
+                        :chunk="chunk"/>
 
-      <nuxt-link to="/1">1</nuxt-link>
-      <nuxt-link to="/2">2</nuxt-link>
-      <nuxt-link to="/3">3</nuxt-link>
-
-    </template>
+      </div>
+    </div>
 
   </main>
 </template>
 
 <script>
 import { mapGetters, mapActions } from "vuex";
+import ChunkPreview from "~/components/constructor/chunk-preview.vue";
+import StartChunk from "~/components/constructor/modules/tools/start-chunk.vue";
 
 export default {
   name: "articleSlug",
+  components: {StartChunk, ChunkPreview},
   data: () => ({
     article: null
   }),
