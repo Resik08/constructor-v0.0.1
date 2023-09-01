@@ -30,7 +30,7 @@
       </div>
 
     </div>
-    <div class="input-registration-messag " v-if="noData && !value && item.type ==='file'">Это обязательное поле</div>
+    <div class="input-registration-message " v-if="noData && !value && item.type ==='file'">Это обязательное поле</div>
     <div v-if="error && Object.keys(error).includes(item.key)">
       <div class="input-registration-message" v-for="(value, key) in error[item.key]" :key="key">
         {{ value }}

@@ -4,17 +4,17 @@
       <div class="modal-container-right" :class='{"modal-container-right-close" : reverseAnimation}'/>
       <div class="modal-container-left" :class='{"modal-container-left-close" : reverseAnimation}'/>
     </template>
-    <template  v-if="isShowModal">
-      <div class="modal-container__content" >
-      <div style="max-height: 90%; overflow-y: auto">
-        <div class="container" style="margin-top: 25px">
-          <div style="font-size: 28px;margin-bottom: 20px; font-weight: 600; text-align: center">
-            {{!g_isShowEdit ? 'Режим создания статьи': 'Режим редактирования статьи'}}</div>
-          <create-article v-if="!g_isShowEdit" @close="closeModal"/>
-          <edit-article v-if="g_isShowEdit"/>
-
+    <template v-if="isShowModal">
+      <div class="modal-container__content">
+        <div class="modal-container__content-scroll">
+          <div class="container">
+            <div class="modal-container__content-form">
+              {{ !g_isShowEdit ? 'Режим создания статьи' : 'Режим редактирования статьи' }}
+            </div>
+            <create-article v-if="!g_isShowEdit" @close="closeModal"/>
+            <edit-article v-if="g_isShowEdit"/>
+          </div>
         </div>
-      </div>
       </div>
     </template>
   </div>
@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import {mapGetters, mapMutations} from "vuex";
+import { mapGetters, mapMutations } from "vuex";
 import CreateArticle from "@/components/constructor/modules/create-article.vue";
 import EditArticle from "@/components/constructor/modules/edit-article.vue";
 
@@ -120,11 +120,24 @@ export default {
   }
 
   &__content {
-   position: relative;
+    position: relative;
     width: 100%;
     background: #dec5c5;
-     height: 100%;
+    height: 100%;
     transition: 0.2s;
+
+    &-scroll {
+      max-height: 90%;
+      overflow-y: auto;
+    }
+
+    &-form {
+      font-size: 28px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 25px;
+    }
   }
 }
 

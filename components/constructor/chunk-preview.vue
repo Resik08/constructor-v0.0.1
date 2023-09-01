@@ -10,14 +10,15 @@
                  @var="chunk.variant = $event"/>
 
     <template v-else>
-      <div style=" border: 1px dotted; padding: 40px" :style="borderStyle">
-        <div v-if="chunkLocal.isNew">
-          <div style="font-size: 20px;text-align: center; color: #777777; margin-bottom: 20px">Формируем новый блок
+      <div class="chunk-preview__blocks" :style="borderStyle">
+        <div class="chunk-preview__edit" v-if="chunkLocal.isNew">
+          <div class="chunk-preview__edit-title">Формируем новый блок
           </div>
-          <div style="text-align: center; margin-bottom: 15px">В случае ошибки нажмите на зону добавленого фрагмента
+          <div class="chunk-preview__edit-massage">В случае ошибки нажмите на зону добавленого фрагмента
           </div>
-          <div style="display:flex; justify-content: center">
-            <label style="margin-right: 20px; margin-bottom: 20px" v-for="option in options" :key="option.id">
+          <div class="chunk-preview__radio">
+            <label class="chunk-preview__radio-label"
+                   v-for="option in options" :key="option.id">
               <input type="radio" style="cursor: pointer" :id="option.id" :value="option.id"
                      v-model="chunkLocal.columnCount" @change="handleColumnCountChange">
               {{ option.label }}
@@ -30,7 +31,7 @@
           <div v-for="(column, columnIndex) in chunkLocal.columns"
                :class="getColumnsClass(chunkLocal.columnCount, columnIndex)">
 
-            <div @click="editPlugin(columnIndex, plugin, chunkLocal.isNew, pluginIndex)" style="position: relative;"
+            <div class="chunk-preview-plugins" @click="editPlugin(columnIndex, plugin, chunkLocal.isNew, pluginIndex)"
                  v-for="(plugin, pluginIndex) in column"
                  :class="getPluginsClass(plugin.type, chunkLocal.columnCount, columnIndex)">
 
@@ -50,8 +51,8 @@
 
             </div>
             <!--кнопка добавления-->
-            <div class="g-pos-1-12" @click="addPlugin(columnIndex)" v-if="column.length<2 && chunkLocal.isNew "
-                 style="border: 1px solid; cursor: pointer; min-height: 150px; display:flex; justify-content: center; align-items: center">
+            <div class="g-pos-1-12 chunk-preview-add-plugin" @click="addPlugin(columnIndex)"
+                 v-if="column.length<2 && chunkLocal.isNew ">
               <div>Начать заполнение</div>
             </div>
 
@@ -60,9 +61,9 @@
 
         </div>
         <div v-if="chunkLocal.isNew && chunkLocal.columns.length">
-          <div @click="finishTheBlock"
-               v-if="chunkLocal.columnCount === 1 ? chunkLocal.columns[0].length : chunkLocal.columns[0].length && chunkLocal.columns[1].length"
-               style="text-align: right">Завершить блок
+          <div class="chunk-preview-complete" @click="finishTheBlock"
+               v-if="chunkLocal.columnCount === 1 ? chunkLocal.columns[0].length : chunkLocal.columns[0].length && chunkLocal.columns[1].length">
+            Завершить блок
           </div>
         </div>
 
@@ -141,22 +142,18 @@ export default {
       this.isShowModalPlugins = true
     },
     addInChunk(event) {
-      if (event ==='delete') {
-        this.chunkLocal.columns[this.indexColumn].splice(this.pluginIndexEdit,1)
+      if (event === 'delete') {
+        this.chunkLocal.columns[this.indexColumn].splice(this.pluginIndexEdit, 1)
         this.closeModal()
-      }
-      else  {
+      } else {
         if (this.pluginIndexEdit !== null) {
           this.chunkLocal.columns[this.indexColumn][this.pluginIndexEdit] = {}
           this.chunkLocal.columns[this.indexColumn][this.pluginIndexEdit] = event
           this.pluginIndexEdit = null
-        }
-        else {
+        } else {
           this.chunkLocal.columns[this.indexColumn].push(event)
         }
       }
-
-
 
 
     },
@@ -220,7 +217,7 @@ export default {
 
     },
     closeModal() {
-      this.isShowModalPlugins=false
+      this.isShowModalPlugins = false
       this.pluginIndexEdit = null
     }
   }
@@ -228,8 +225,11 @@ export default {
 }
 </script>
 
-<style w lang="scss">
+<style  lang="scss">
 .chunk-preview {
+  &-plugins {
+    position: relative;
+  }
   &-grid {
     display: grid;
     grid-template-rows: min-content;
@@ -271,7 +271,49 @@ export default {
       }
     }
   }
+
+  &__blocks {
+    border: 1px dotted;
+    padding: 40px;
+  }
+
+  &__edit {
+    &-title {
+      font-size: 20px;
+      text-align: center;
+      color: #777777;
+      margin-bottom: 20px;
+    }
+
+    &-massage {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+  }
+
+  &__radio {
+    display: flex;
+    justify-content: center;
+
+    &-label {
+      margin-right: 20px;
+      margin-bottom: 20px;
+    }
+  }
+
+  &-add-plugin {
+    border: 1px solid;
+    cursor: pointer;
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  &-complete {
+    text-align: right;
+  }
 }
+
 
 .pl-text {
   font-weight: 400;

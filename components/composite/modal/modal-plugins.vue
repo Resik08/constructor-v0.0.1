@@ -1,9 +1,8 @@
 <template>
   <div class="modal-plugins">
     <div class="modal-plugins-body">
-      <div @click="$emit('close')" style="display:flex; justify-content: right; cursor: pointer; margin-left: auto">X
-      </div>
-      <div style="display: flex;">
+      <div CLASS="modal-plugins-body__close" @click="$emit('close')">X</div>
+      <div class="modal-plugins-flex">
         <div>
           <div class="modal-plugins-body__menu" @click="changePlugin(controller)"
                v-for="controller in controllers" :key="controller.id">
@@ -14,54 +13,55 @@
                    'modal-plugins-body__menu-point-delete-disable' : controller.id === 6 &&  !Object.keys(editObg).length
                    }">
               <div> {{ controller.title }}</div>
-              <div style="font-size: 12px; color: #777777; margin-top: 10px">{{ controller.description }}</div>
+              <div class="modal-plugins-body__menu-description">{{ controller.description }}</div>
             </div>
           </div>
 
         </div>
-        <div style="border: 1px solid #777777; width: 100%; padding: 10px;  margin: 5px 0  5px 30px;">
+        <div class="modal-plugins-body__workspace">
           <template v-if="changeType === 'title' || changeType === 'text' || changeType === 'list'">
-            <div @click="addPlugins" style="text-align: right">Добавить текст в блок</div>
-            <div style="height: 99%; overflow-y: auto">
+            <div class="modal-plugins-body__workspace-btn" @click="addPlugins">Добавить текст в блок</div>
+            <div>
               <quill-editor :key="resetHardKey" v-model="content" :options="editorOptions" :value="content"
                             @input="$emit('text', $event.target)"/>
             </div>
           </template>
           <template v-else>
-            <div style="max-height: 99%; overflow-y: auto">
+            <div class="modal-plugins-body-scroll">
               <!-- дропзона для изображения-->
-              <div style=" height: 290px" v-if="changeType === 'img'" @drop="handleFileDrop"
+              <div class="modal-plugins__image" v-if="changeType === 'img'"
+                   @drop="handleFileDrop"
                    @dragover.prevent @dragenter.prevent @dragleave.prevent>
-                <div style="display:flex; justify-content: space-between; align-items: center">
-                  <div>Ссылка на изображение или перетащите изображение в это окно</div>
-                  <div @click="addPlugins">Добавить изображение</div>
+                <div class="modal-plugins__image-header">
+                  <div>Ссылка на изображение или перетащите изображение в это окно (1 изображение)</div>
+                  <div class="modal-plugins__image-btn" @click="addPlugins">Добавить изображение</div>
                 </div>
                 <input class="modal-plugins-input" type="text" placeholder="https://...." v-model="urlImage">
-                <div v-if="urlImage ||baseImage" style="max-width: 400px; max-height: 400px; margin: 30px 0">
-                  <img class="img" :src="urlImage ? urlImage : baseImage">
+                <div class="modal-plugins__image-wrapper" v-if="urlImage ||baseImage">
+                  <img class="img" :src="urlImage ? urlImage : baseImage" alt="Картинка">
                 </div>
                 {{ urlImage }}
               </div>
               <!-- дропзона для слайдера-->
-              <div v-if="changeType === 'slider'" @drop="handleFilesDrop"
+              <div class="modal-plugins__slider" v-if="changeType === 'slider'" @drop="handleFilesDrop"
                    @dragover.prevent @dragenter.prevent @dragleave.prevent>
-                <div style="display:flex; justify-content: space-between; align-items: center">
-                  <div style="font-size: 20px;">Ссылки на изображение или перетащите изображения в это окно (минимум
-                    4)
+                <div class="modal-plugins__slider-header">
+                  <div class="modal-plugins__slider-title">
+                    Ссылки на изображение или перетащите изображения в это окно (минимум 4)
                   </div>
 
-                  <div>Создать слайдер</div>
+                  <div @click="addPlugins" class="modal-plugins__slider-btn">Создать слайдер</div>
                 </div>
                 <input class="modal-plugins-input" placeholder="https://...."
                        v-for="i in amount" :key="i" type="text" v-model="urlImages[i-1]">
-                <div style="display:flex; justify-content: space-between">
-                  <div @click="amount++">Добавить еще</div>
-                  <div @click="amount--">Удалить один пункт</div>
+                <div class="modal-plugins__buttons">
+                  <div class="modal-plugins__buttons-btn" @click="quantityChange('add')">Добавить еще</div>
+                  <div class="modal-plugins__buttons-btn" @click="quantityChange('diff')">Удалить один пункт</div>
 
                 </div>
-                <div style="display: grid; gap: 60px; grid-template-columns: repeat(4, 1fr); margin: 30px 0">
+                <div class="modal-plugins__slider-preview">
                   <div v-for="url in imagesSlider" :key="url">
-                    <div style="width: 150px; height: 150px">
+                    <div class="modal-plugins__slider-wrapper">
                       <img class="img" :src="url" alt="">
                     </div>
                   </div>
@@ -113,7 +113,7 @@ export default {
       {id: 3, title: 'Изображение', type: 'img'},
       {id: 4, title: 'Слайдер', type: 'slider', description: 'Доступен только в одноколоночном режиме блока'},
       {id: 5, title: 'Нумерованный список', type: 'list'},
-      {id: 6, title: 'Удалить этот фрагмент', type: 'delete'},
+      {id: 6, title: 'Удалить  фрагмент', type: 'delete'},
     ],
     changeType: 'title',
     content: '',
@@ -166,6 +166,11 @@ export default {
       } else if (this.changeType === 'title' || this.changeType === 'text' || this.changeType === 'list') {
         this.$set(this.plugin, 'data', this.content)
       }
+      else if (this.changeType === 'slider') {
+        if (this.urlImages.length + this.baseImages.length >=4) {
+          this.$set(this.plugin, 'slider', [...this.baseImages, ...this.urlImages])
+        }
+      }
       this.$set(this.plugin, 'type', this.changeType)
       this.$emit('pluginTransfer', this.plugin)
       this.$emit('close')
@@ -195,6 +200,16 @@ export default {
         reader.readAsDataURL(file);
       });
     },
+    quantityChange(action) {
+      if (action === 'diff') {
+        if (this.amount > 1) {
+          this.amount--
+        }
+      }
+      else  {
+        this.amount++
+      }
+    }
   }
 }
 </script>
@@ -213,7 +228,6 @@ export default {
 
   &-body {
     padding: 20px;
-
     background: white;
     border-radius: 6px;
     width: 1400px;
@@ -230,9 +244,11 @@ export default {
         padding: 15px;
         color: #777777;
         background: transparent;
+        transition: 0.9s;
 
         &:hover {
           color: #39c407;
+          transition: 0.9s;
         }
 
         &-disable {
@@ -249,23 +265,131 @@ export default {
 
         &-delete {
           background: #8c1a1a;
+          transition: 0.9s;
 
           &:hover {
             color: wheat;
+            transition: 0.9s;
           }
 
           &-disable {
             background: grey;
+            transition: 0.9s;
 
             &:hover {
               color: #777777;
+              transition: 0.9s;
             }
           }
         }
 
       }
+
+      &-description {
+        font-size: 12px;
+        color: #777777;
+        margin-top: 10px;
+      }
+
+
+
+    }
+    &__workspace {
+      border: 1px solid #777777;
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0 5px 30px;
+      &-btn {
+        text-align: right;
+        margin-bottom: 10px;
+        cursor: pointer;
+        &:hover{
+          text-decoration: underline;
+        }
+      }
+    }
+
+    &__close {
+      display: flex;
+      justify-content: right;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    &-scroll {
+      max-height: 99%;
+      overflow-y: auto;
     }
   }
+
+  &-flex {
+    display: flex;
+  }
+
+  &__image {
+    height: 290px;
+
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    &-btn {
+      cursor: pointer;
+      &:hover{
+        text-decoration: underline;
+      }
+    }
+
+    &-wrapper {
+      max-width: 400px;
+      max-height: 400px;
+      margin: 30px 0;
+    }
+  }
+
+  &__slider {
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    &-title {
+      font-size: 20px;
+    }
+
+    &-btn {
+      cursor: pointer;
+      &:hover{
+        text-decoration: underline;
+      }
+    }
+
+    &-preview {
+      display: grid;
+      gap: 60px;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 30px 0;
+    }
+    &-wrapper {
+      width: 150px; height: 150px;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    justify-content: space-between;
+
+    &-btn {
+      cursor: pointer;
+      &:hover{
+        text-decoration: underline;
+      }
+    }
+  }
+
 
   &-input {
     display: block;

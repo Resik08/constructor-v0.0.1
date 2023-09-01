@@ -1,6 +1,6 @@
 <template>
   <main class="container indexPage">
-    <div style="padding: 56px 0;">
+    <div class="indexPage-zone">
       <grid-splitter/>
     </div>
     <modal-create v-if='g_modalCreate'/>
@@ -29,5 +29,8 @@ export default {
 <style lang="scss">
 .indexPage {
   padding: 0 24px;
+  &-zone {
+    padding: 56px 0;
+  }
 }
 </style>

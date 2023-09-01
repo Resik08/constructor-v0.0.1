@@ -16,7 +16,6 @@
       <div @click="processed" class="modal-preview-btn" :class="{'modal-preview-btn-disable': changeVariant === null}">
         Выбрать
       </div>
-
     </div>
   </div>
 </template>
@@ -58,6 +57,7 @@ export default {
 
     &-title {
       font-size: 24px;
+      margin-bottom: 20px;
     }
 
     &-grid {
