@@ -1,5 +1,5 @@
 <template>
-  <main class="container">
+  <main class="container indexPage">
     <div style="padding: 56px 0;">
       <grid-splitter/>
     </div>
@@ -27,5 +27,7 @@ export default {
 </script>
 
 <style lang="scss">
-
+.indexPage {
+  padding: 0 24px;
+}
 </style>

@@ -59,13 +59,15 @@ export default {
 <style scoped lang="scss">
 .v-header {
   background: #f1e8e8;
-  padding: 20px 0;
+
   position: sticky;
   top: 0;
   z-index: 10;
 
+
   &__body {
     display: flex;
+    padding: 20px 24px;
     justify-content: space-between;
     align-items: center;
 

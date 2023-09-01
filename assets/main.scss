@@ -41,15 +41,20 @@ body, html {
   box-sizing: border-box;
 }
 .container {
-  max-width: 1620px;
+  max-width: 1668px;
 
   margin-right: auto;
   margin-left: auto;
 
 }
-@media screen and (max-width: 1070px) {
+@media screen and (max-width: 1440px) {
   .container {
-    max-width: 1070px;
+    max-width: 1440px;
+  }
+}
+@media screen and (max-width: 1200px) {
+  .container {
+    max-width: 1200px;
   }
 }
 
@@ -58,15 +63,17 @@ body, html {
     max-width: 960px;
   }
 }
-@media screen and (max-width: 768px) {
-  .container {
-    max-width: 768px;
-  }
-}
 @media screen and (max-width: 576px) {
   .container {
     max-width: 576px;
   }
 }
+
+@media screen and (max-width: 375px) {
+  .container {
+    max-width: 375px;
+  }
+}
+
 
 

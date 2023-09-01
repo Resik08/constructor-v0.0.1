@@ -13,7 +13,7 @@
     <div v-if="g_isAddChunk" @click="addNewChunk" class="construct-article__add">
       <div style="text-align: center">
         <div class="construct-article__add-title">
-          {{ article.chunks.length <= 1 ? 'Создать первый блок!' : 'Добавить следующий блок' }}
+          {{ article.chunks[0].variant > 0 ?  article.chunks.length <= 1 ? 'Создать первый блок!' : 'Добавить следующий блок' : 'Начнем создавать' }}
         </div>
         <div class="construct-article__add-description">Нажмите в любую точку этой области</div>
       </div>
