@@ -4,7 +4,7 @@
       <div @click="pageChange('prev')" class="pagination-btn"
            :class="{'pagination-btn-disabled': currentPage <= 1}">предыдущая
       </div>
-      <div v-for="numPage in visiblePages" :key="numPage" @click="setCurrentPage(numPage)"
+      <div  v-for="numPage in visiblePages" :key="numPage" @click="setCurrentPage(numPage)"
            :class="{ 'pagination-button': true, 'pagination-button-active': currentPage === numPage }">
         {{ numPage }}
       </div>
@@ -16,7 +16,7 @@
 </template>
 
 <script>
-import { actions } from "@/store/articles";
+import { mapGetters } from "vuex";
 
 export default {
   props: {
@@ -34,22 +34,25 @@ export default {
     }
   },
   computed: {
-    actions() {
-      return actions
-    },
+    ...mapGetters({
+      clientWidth: 'resize/g_clientWidth'
+    }),
+
     totalPages() {
       return Math.ceil(this.totalItems / this.itemsPerPage);
     },
+    numberOfLinks() {
+      return this.clientWidth > 625 ? 5: this.clientWidth <= 470 ? 1 : 3
+    },
     visiblePages() {
-      const visiblePageCount = 5;
-      const halfVisibleCount = Math.floor(visiblePageCount / 2);
+      const halfVisibleCount = Math.floor(this.numberOfLinks / 2);
       const lastPage = this.totalPages;
 
       let startPage = Math.max(this.currentPage - halfVisibleCount, 1);
-      let endPage = Math.min(startPage + visiblePageCount - 1, lastPage);
+      let endPage = Math.min(startPage + this.numberOfLinks - 1, lastPage);
 
-      if (endPage - startPage < visiblePageCount - 1) {
-        startPage = Math.max(endPage - visiblePageCount + 1, 1);
+      if (endPage - startPage < this.numberOfLinks - 1) {
+        startPage = Math.max(endPage - this.numberOfLinks + 1, 1);
       }
       return Array.from({length: endPage - startPage + 1}, (_, index) => startPage + index);
     },
@@ -84,6 +87,9 @@ export default {
   align-items: center;
   width: 60%;
   padding: 20px;
+  @media screen and (max-width: 1000px) {
+    width: 100%;
+  }
 
   &-button {
     cursor: pointer;
@@ -100,6 +106,9 @@ export default {
     font-size: 20px;
     font-weight: 600;
     cursor: pointer;
+    @media screen and (max-width: 390px) {
+      font-size: 16px;
+    }
     &:hover {
       color: #0ea20e;
     }

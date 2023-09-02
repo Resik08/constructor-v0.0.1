@@ -21,6 +21,7 @@ export default {
       g_modalCreate: 'control/g_modalCreate',
     }),
   },
+
   mounted() {},
   methods: {}
 };
@@ -29,6 +30,9 @@ export default {
 <style lang="scss">
 .indexPage {
   padding: 0 24px;
+  @media screen and (max-width: 600px) {
+    padding: 0 12px;
+  }
   &-zone {
     padding: 56px 0;
   }

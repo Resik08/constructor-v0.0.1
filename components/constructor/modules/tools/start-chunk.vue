@@ -1,7 +1,7 @@
 <template>
   <div >
-    <div v-if="variant" class="start-chunk">
-      <div v-if="variant === 1" style="position: relative;" :style="{'height' : height + 'px'}">
+    <div @click="variant = null" v-if="variant" class="start-chunk">
+      <div v-if="variant === 1" style="position: relative; height: 500px" >
         <img class="img" :src="image"
              alt="Главная картинка">
         <div class="start-chunk-gradient"/>
@@ -45,7 +45,6 @@ export default {
     }
   },
   data:()=> ({
-    height: 500,
     variant: null
   }),
   mounted() {

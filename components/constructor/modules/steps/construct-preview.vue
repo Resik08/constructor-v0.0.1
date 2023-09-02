@@ -1,22 +1,24 @@
 <template>
   <div class="construct-preview">
     <div v-for='item in inputsForm' :key='item.id'>
-    <input-form :save-value='article[item.key]'  :item='item' :no-data='noData' @userData='dataUser(item, $event)'
-                @imgFile="handleFileChange($event)" :key="resetHardKey"/>
+      <input-form :save-value='article[item.key]' :item='item' :no-data='noData' @userData='dataUser(item, $event)'
+                  @imgFile="handleFileChange($event)" @availabilityUrl="isAvailability =$event" @action="actionFile = $event" />
     </div>
 
     <div class="construct-preview-message">{{ messageAboutUploaded }}</div>
     <div class="construct-preview__image">
-      <div v-if="article.image">
-        <img class="construct-preview__image-img" :src="article.image" alt="Загруженное изображение"/>
+      <div v-if="article.image || article.url">
+        <img class="construct-preview__image-img" :src="article.image ? article.image : article.url" alt="Загруженное изображение"/>
         <div class="construct-preview__image-close" @click="dataUser({key: 'image'}, '')">✖</div>
       </div>
-      <div class="construct-preview__image-plug" v-if="!article.image">Нет изображения</div>
+      <div class="construct-preview__image-plug" v-if="!article.image && !article.url">Нет изображения</div>
     </div>
     <div class="construct-preview__buttons">
-      <div @click="$emit('close')" class="construct-preview__buttons-btn construct-preview__buttons-red">Отмена, передумал</div>
+      <div @click="$emit('close')" class="construct-preview__buttons-btn construct-preview__buttons-red">Отмена,
+        передумал
+      </div>
       <div @click="processed" class="construct-preview__buttons-btn construct-preview__buttons-green"
-           :class="{'construct-preview__buttons-green-disable': Object.keys(article).length !== 5}">
+           :class="{'construct-preview__buttons-green-disable': Object.keys(article).length < 5 && isAvailability}">
         Все ок, продолжаем
       </div>
     </div>
@@ -31,47 +33,49 @@ import { mapMutations } from "vuex";
 export default {
   name: "construct-preview",
   components: {InputForm},
-  props: {
-    saveObj: Object
-  },
+
   data: () => ({
     inputsForm: inputStore.inputs,
     article: {},
     imageDataURL: '',
     noData: false,
-    resetHardKey: 0
+    actionFile: 'text',
+    isAvailability: false
 
   }),
   computed: {
     messageAboutUploaded() {
-      return this.article.image ?
-        'Обложка загружена, вы можете удалить ее или продолжайте создание статьи'
-        :
-        'Нажмите кнопку загрузить или перетащите фаил в браузер, можно загрузить только одно изображение'
+      return this.actionFile !== 'text' ? this.article.image ?
+          'Обложка загружена, вы можете удалить ее или продолжайте создание статьи' :
+          'Нажмите кнопку загрузить или перетащите фаил в браузер, можно загрузить только одно изображение' :
+        this.article.url ?
+          'Обложка загружена, вы можете удалить ее или продолжайте создание статьи' :
+          'Вставьте ссылку в поле, дождитесь загрузки'
     },
   },
   created() {
-    if (!Object.keys(this.saveObj).length) {
+
       const currentDate = new Date();
       const formattedDate = `${currentDate.getDate().toString().padStart(2, '0')}-${(currentDate.getMonth() + 1).toString().padStart(2, '0')}-${currentDate.getFullYear()}`;
       this.$set(this.article, 'date', formattedDate);
-    }
+
   },
-  mounted() {
-    if(Object.keys(this.saveObj).length) {
-      this.article = this.saveObj
-      this.resetHardKey++
-    }
-  },
+
   methods: {
     dataUser(item, event) {
+      if (item.id === 5) {
+        this.article.image = ''
+      }
       this.$set(this.article, item.key, event)
       Object.keys(this.article).forEach((k) => this.article[k] === '' && delete this.article[k]);
+
     },
     async handleFileChange(event) {
+      this.article.url = {}
       const file = event;
       this.imageDataURL = await this.readFileAsDataURL(file);
       this.$set(this.article, 'image', this.imageDataURL)
+      Object.keys(this.article).forEach((k) => this.article[k] === '' && delete this.article[k]);
     },
     readFileAsDataURL(file) {
       return new Promise((resolve) => {
@@ -83,7 +87,7 @@ export default {
       });
     },
     processed() {
-      if(Object.keys(this.article).length === 5) {
+      if (Object.keys(this.article).length === 5 && !this.isAvailability) {
         this.$emit('article', this.article)
       }
     }
@@ -97,6 +101,10 @@ export default {
 .construct-preview {
   width: 50%;
   margin: 0 auto;
+  @media screen and (max-width: 850px) {
+    width: 90%;
+  }
+
 
   &-message {
     margin: 10px 0;
@@ -149,6 +157,10 @@ export default {
     align-items: center;
     margin-top: 20px;
     margin-bottom: 15px;
+    @media screen and (max-width: 426px) {
+     display: block;
+
+    }
 
     &-btn {
       border-radius: 6px;
@@ -158,6 +170,13 @@ export default {
       margin-right: 40px;
       cursor: pointer;
       transition: 0.9s;
+      @media screen and (max-width: 520px) {
+        margin-right: 20px;
+      }
+      @media screen and (max-width: 426px) {
+
+        margin: 0 auto 10px auto;
+      }
 
     }
 

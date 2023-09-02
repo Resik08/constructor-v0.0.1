@@ -38,6 +38,38 @@ export default {
   &-wrapper {
     position: relative;
     overflow: hidden;
+    @media screen and (max-width: 1516px) {
+      height: 660px;
+    }
+    @media screen and (max-width: 1428px) {
+      height: 600px;
+    }
+    @media screen and (max-width: 1280px) {
+      height: 500px;
+    }
+    @media screen and (max-width: 1180px) {
+      height: 450px;
+    }
+    @media screen and (max-width: 1180px) {
+      height: 450px;
+    }
+    @media screen and (max-width: 720px) {
+      height: 400px;
+
+    }
+
+    @media screen and (max-width: 620px) {
+      height: 350px;
+    }
+    @media screen and (max-width: 520px) {
+      height: 300px;
+    }
+    @media screen and (max-width: 420px) {
+      height: 250px;
+    }
+    @media screen and (max-width: 370px) {
+      height: 200px;
+    }
   }
 
 
@@ -47,11 +79,23 @@ export default {
     bottom: 80px;
     left: 76px;
     color: #dcd4d4;
+    @media screen and (max-width: 1428px) {
+      left: 60px;
+    }
+    @media screen and (max-width: 1280px) {
+      left: 50px;
+    }
+    @media screen and (max-width: 1180px) {
+      bottom: 30px;
+      left: 35px;
+    }
+
+
 
     &-date {
       color: #f14d4d;
       font-weight: 600;
-      margin-bottom: 5px;
+      margin-bottom: 10px;
     }
 
     &-title {
@@ -62,6 +106,12 @@ export default {
       -webkit-box-orient: vertical;
       display: -webkit-box;
       overflow: hidden;
+      @media screen and (max-width: 960px) {
+        font-size: 22px;
+      }
+      @media screen and (max-width: 600px) {
+        font-size: 18px;
+      }
     }
 
     &-description {
@@ -72,6 +122,10 @@ export default {
       -webkit-box-orient: vertical;
       display: -webkit-box;
       overflow: hidden;
+
+      @media screen and (max-width: 600px) {
+        font-size: 14px;
+      }
     }
   }
 

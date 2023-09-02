@@ -1,36 +1,27 @@
 <template>
   <div class="create-article">
-    <h2 class="create-article-title">{{ title }}</h2>
-    <construct-preview :save-obj="article" v-if="step === 1" @article="gettingAnArticle($event)" @close="$emit('close')"/>
-    <preview-cards :article="article" v-if="step === 2" @nextStep="nextStep($event)" @article="gettingAnArticle($event)"
-                   @close="$emit('close')"/>
+    <h2 class="create-article-title">
+      <div  v-if="step ===1">Начните создавать статью или передите в "Режим редактирования" для удаления и
+        редактирования существующих статей</div>
+    </h2>
+    <construct-preview v-if="step === 1" @article="gettingAnArticle($event)" @close="$emit('close')"/>
     <construct-article @addChunk="article.chunks.push({id:article.chunks.length})"
-                       :start-article="article"  v-if="step === 3"/>
+                       :start-article="article" v-if="step === 2"/>
 
   </div>
 </template>
 
 <script>
 import ConstructPreview from "@/components/constructor/modules/steps/construct-preview.vue";
-import PreviewCards from "@/components/constructor/modules/steps/preview-cards.vue";
 import ConstructArticle from "@/components/constructor/modules/steps/construct-article.vue";
 
 export default {
   name: "create-article",
-  components: {ConstructArticle, PreviewCards, ConstructPreview},
+  components: {ConstructArticle, ConstructPreview},
   data: () => ({
     article: {},
     step: 1
   }),
-  computed: {
-    title() {
-      return this.step < 3 ?
-        this.step < 2 ?
-          'Начните создавать статью или передите в "Режим редактирования" ' +
-          'для удаления и редактирования существующих статей' :
-          'Давай посмотрим как будет выглядить превью карточка статьи' : ''
-    }
-  },
   methods: {
     gettingAnArticle(event) {
       this.article = event
@@ -66,6 +57,10 @@ export default {
     line-height: 30px;
     border-bottom: 1px solid;
     padding-bottom: 10px;
+    @media screen and (max-width: 520px) {
+      font-size: 18px;
+      max-width: 400px;
+    }
   }
 
 }

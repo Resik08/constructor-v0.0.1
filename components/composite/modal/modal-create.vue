@@ -82,6 +82,9 @@ export default {
   align-items: center;
   justify-content: center;
   z-index: 9;
+  @media screen and (max-width: 600px) {
+    top: 139px;
+  }
 
   &-right {
     background: #dec5c5;
@@ -137,6 +140,10 @@ export default {
       font-weight: 600;
       text-align: center;
       margin-top: 25px;
+      @media screen and (max-width: 520px) {
+        font-size: 22px;
+      }
+
     }
   }
 }

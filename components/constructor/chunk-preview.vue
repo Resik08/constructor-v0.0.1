@@ -204,7 +204,7 @@ export default {
         'g-pos-3-8': (type === 'img') && cCount === 1,
         'g-pos-4-6': (type === 'text' || type === 'title') && cCount === 1,
         // две колонки - слева
-        'g-pos-3-3': (type === 'title' || type === 'text' || type === 'list') && cCount === 2 && cIndex === 0,
+        'g-pos-3-4': (type === 'title' || type === 'text' || type === 'list') && cCount === 2 && cIndex === 0,
         'g-pos-2-5': type === 'img' && cCount === 2 && cIndex === 0,
         'g-pos-1-6': type === 'btn' && cCount === 2 && cIndex === 0,
         // две колонки - справа

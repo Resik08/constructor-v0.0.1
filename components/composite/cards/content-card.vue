@@ -60,11 +60,19 @@ export default {
       text-align: center;
       border-bottom: 1px solid grey;
       padding-bottom: 15px;
-
+      max-width: 300px;
+      margin: 0 auto;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       display: -webkit-box;
       overflow: hidden;
+      @media screen and (max-width: 1180px) {
+        font-size: 22px;
+      }
+      @media screen and (max-width: 765px) {
+        font-size: 18px;
+        min-height: 60px;
+      }
     }
 
     &-description {
@@ -77,13 +85,37 @@ export default {
       -webkit-box-orient: vertical;
       display: -webkit-box;
       overflow: hidden;
+      @media screen and (max-width: 765px) {
+        font-size: 14px;
+      }
     }
 
     &-wrapper {
       overflow: hidden;
       height: 290px;
-      width: 440px;
+      max-width: 440px;
       margin-bottom: 15px;
+      @media screen and (max-width: 1180px) {
+        height: 250px;
+      }
+      @media screen and (max-width: 960px) {
+        height: 290px;
+      }
+      @media screen and (max-width: 765px) {
+        height: 210px;
+      }
+      @media screen and (max-width: 588px) {
+        height: 180px;
+      }
+      @media screen and (max-width: 500px) {
+        height: 290px;
+      }
+      @media screen and (max-width: 430px) {
+        height: 250px;
+      }
+      @media screen and (max-width: 370px) {
+        height: 200px;
+      }
     }
 
   }
@@ -101,6 +133,12 @@ export default {
       font-size: 18px;
       cursor: pointer;
       text-align: right;
+      @media screen and (max-width: 765px) {
+        font-size: 16px;
+      }
+      @media screen and (max-width: 400px) {
+        font-size: 14px;
+      }
 
 
       font-weight: 600;

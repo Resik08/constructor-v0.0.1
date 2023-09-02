@@ -54,7 +54,7 @@ export default {
         date: this.article.date,
         title: this.article.title,
         description: this.article.description,
-        image: this.article.image,
+        image: this.article.image ? this.article.image : this.article.url,
         variant: this.article.variant
       };
       this.$set(this.article, 'chunks', [obj]);
