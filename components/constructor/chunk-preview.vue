@@ -52,7 +52,6 @@
                 <carousel
                   :slider-id="'slider-' +  columnIndex + pluginIndex"
                   :items="plugin.data"
-                  component-nav-ext="nav-ext-base"
                   component-slide="slide-base"
                   :options="{
                           grabCursor: true,
@@ -284,6 +283,7 @@ export default {
 <style lang="scss">
 .chunk-preview {
   margin-bottom: 86px;
+
 
   &-plugins {
     position: relative;

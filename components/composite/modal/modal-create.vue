@@ -11,7 +11,7 @@
             <div class="modal-container__content-form">
               {{ !g_isShowEdit ? 'Режим создания статьи' : 'Режим редактирования статьи' }}
             </div>
-            <div style="text-align: center">
+            <div style="text-align: center; margin-bottom: 15px">
               В случае ошибки во фрагменте или блоке, всегда можно вернуться к нему кликом на него
             </div>
             <create-article v-if="!g_isShowEdit" @close="closeModal"/>

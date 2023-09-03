@@ -93,7 +93,6 @@ export default {
       border: 1px solid;
       color: green;
       cursor: pointer;
-      transition: 1.3s;
       width: fit-content;
       @media screen and (max-width: 412px) {
         font-size: 12px;

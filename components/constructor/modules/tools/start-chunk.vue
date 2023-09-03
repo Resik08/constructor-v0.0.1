@@ -1,16 +1,23 @@
 <template>
   <div>
     <div @click="changeVariant" v-if="variant" class="start-chunk">
-      <div v-if="variant === 1" class="start-chunk-wrapper">
-        <img class="img" :src="image"
-             alt="Главная картинка">
-        <div class="start-chunk-gradient"/>
-        <div class="start-chunk__v1">
+      <div v-if="variant === 1">
+        <div class="start-chunk-wrapper">
+          <img class="img" :src="image"
+               alt="Главная картинка">
+          <div class="start-chunk-gradient"/>
+          <div class="start-chunk__v1">
 
-          <div class="start-chunk__v1-date" v-html="date"/>
-          <div class="start-chunk__v1-title" v-html="title"/>
-          <div class="start-chunk__v1-description" v-html="description"/>
+            <div class="start-chunk__v1-date" v-html="date"/>
+            <div class="start-chunk__v1-title" v-html="title"/>
+            <div class="start-chunk__v1-description" v-html="description"/>
+          </div>
         </div>
+         <div class="start-chunk__v1-m">
+           <div class="start-chunk__v1-m-date" v-html="date"/>
+           <div class="start-chunk__v1-m-title" v-html="title"/>
+           <div class="start-chunk__v1-m-description" v-html="description"/>
+         </div>
       </div>
 
       <div v-if="variant === 2" class="start-chunk__v2">
@@ -73,7 +80,7 @@ export default {
 
 <style scoped lang="scss">
 .start-chunk {
-  padding: 0 12px;
+
 
   &-wrapper {
     position: relative;
@@ -103,6 +110,9 @@ export default {
     position: absolute;
     left: 60px;
     bottom: 80px;
+    @media (max-width: 584px) {
+      display: none;
+    }
     @media (max-width: 1320px) {
       left: 40px;
       bottom: 50px;
@@ -111,9 +121,44 @@ export default {
       left: 20px;
       bottom: 30px;
     }
+
     &-date {
       margin-bottom: 10px;
       margin-top: 100px;
+      color: #b61117;
+      font-weight: bold;
+    }
+
+    &-title {
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      max-width: 800px;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      display: -webkit-box;
+      overflow: hidden;
+    }
+
+    &-description {
+      font-size: 16px;
+      color: #313030;
+      max-width: 600px;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      display: -webkit-box;
+      overflow: hidden;
+    }
+  }
+
+  &__v1-m {
+    display: none;
+    @media (max-width: 584px) {
+    display: block;
+    }
+    &-date {
+      margin-bottom: 10px;
+      margin-top: 30px;
       color: #b61117;
       font-weight: bold;
     }

@@ -95,6 +95,10 @@ export default {
 
 <style scoped lang="scss">
 .construct-article {
+  padding: 0 24px;
+  @media screen and (max-width: 600px) {
+    padding: 0 12px;
+  }
   &-chunks {
     margin-top: 30px
   }
