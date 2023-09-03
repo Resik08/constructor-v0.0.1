@@ -64,14 +64,17 @@ export default {
   methods: {
     dataUser(item, event) {
       if (item.id === 5) {
-        this.article.image = ''
+        this.$set(this.article, 'image', event)
       }
-      this.$set(this.article, item.key, event)
+      else {
+        this.$set(this.article, item.key, event)
+      }
+
       Object.keys(this.article).forEach((k) => this.article[k] === '' && delete this.article[k]);
 
     },
     async handleFileChange(event) {
-      this.article.url = {}
+
       const file = event;
       this.imageDataURL = await this.readFileAsDataURL(file);
       this.$set(this.article, 'image', this.imageDataURL)

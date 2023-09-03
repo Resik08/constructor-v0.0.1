@@ -35,7 +35,7 @@ export default {
       m_modalCreate: 'control/m_modalCreate',
       m_isCloseConstructor: 'control/m_isCloseConstructor',
       m_isShowEdit: 'control/m_isShowEdit',
-      m_isAddChunk: 'constructor/m_isAddChunk',
+      m_isAddChunk: 'constructorStore/m_isAddChunk',
     }),
     toggleViewMode() {
       if (this.$route.path !== '/') {

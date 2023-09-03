@@ -1,19 +1,21 @@
 <template>
-  <main class="container">
+  <main  class="container">
     <div v-if="article && Object.keys(article).find(el => el === 'chunks')">
       <div v-for='(chunk, indexChunk) in article.chunks'>
 
         <start-chunk v-if="indexChunk === 0"
                      :is-mode-edit="false"
                      :date="article.date"
-                     :variant-chunk="article.variant"
+                     :variant-chunk="article.chunks[0].variant"
                      :image="article.image"
                      :title="article.title"
                      :description="article.description"/>
 
 
         <chunk-preview v-if="indexChunk > 0"
+                       :is-mode-edit="false"
                         :chunk="chunk"/>
+
 
       </div>
     </div>

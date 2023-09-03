@@ -8,6 +8,7 @@
                          :chunk="chunk"
                          :indexChunk="chunkIndex"
          />
+
        </div>
     </div>
     <div v-if="g_isAddChunk" @click="addNewChunk" class="construct-article__add">
@@ -20,7 +21,7 @@
     </div>
     <div style="display:flex; justify-content: right">
 
-      <div @click="addArticles()" v-if="article.chunks.length > 2" >Завершить статью</div>
+      <div class="construct-article-add-articles container" @click="addArticles()" v-if="article.chunks.length > 2" >Завершить статью</div>
     </div>
 
   </div>
@@ -43,7 +44,7 @@ export default {
   }),
   computed: {
     ...mapGetters({
-      g_isAddChunk: 'constructor/g_isAddChunk'
+      g_isAddChunk: 'constructorStore/g_isAddChunk'
     })
   },
   mounted() {
@@ -63,7 +64,7 @@ export default {
   },
   methods: {
     ...mapMutations({
-      m_isAddChunk: 'constructor/m_isAddChunk',
+      m_isAddChunk: 'constructorStore/m_isAddChunk',
       m_isCloseConstructor: 'control/m_isCloseConstructor',
     }),
     ...mapActions({
@@ -81,6 +82,9 @@ export default {
 
     },
     addArticles() {
+      this.article.chunks.forEach(chunk => {
+        chunk.isNew = false;
+      });
       this.a_addArticle(this.article)
       this.m_isCloseConstructor(true)
       this.m_isAddChunk(true)
@@ -112,6 +116,18 @@ export default {
 
     &-description {
 
+    }
+  }
+  &-add-articles {
+    margin-top: 20px;
+    border: 1px solid;
+    padding: 10px;
+    border-radius: 6px;
+    background: green;
+    color: wheat;
+    cursor: pointer;
+    &:hover {
+      background: #10b710;
     }
   }
 }

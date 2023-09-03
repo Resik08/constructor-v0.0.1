@@ -1,7 +1,7 @@
 <template>
-  <div >
-    <div @click="variant = null" v-if="variant" class="start-chunk">
-      <div v-if="variant === 1" style="position: relative; height: 500px" >
+  <div>
+    <div @click="changeVariant" v-if="variant" class="start-chunk">
+      <div v-if="variant === 1" class="start-chunk-wrapper">
         <img class="img" :src="image"
              alt="Главная картинка">
         <div class="start-chunk-gradient"/>
@@ -44,22 +44,28 @@ export default {
       default: false
     }
   },
-  data:()=> ({
+  data: () => ({
     variant: null
   }),
   mounted() {
     if (this.variantChunk) {
       this.variant = this.variantChunk
+      console.log('awsdawlfdmalkwd')
     }
   },
   methods: {
     ...mapMutations({
-      m_isAddChunk: 'constructor/m_isAddChunk',
+      m_isAddChunk: 'constructorStore/m_isAddChunk',
     }),
-     changeArt(event) {
+    changeArt(event) {
       this.variant = event
-       this.$emit('var', this.variant)
+      this.$emit('var', this.variant)
       this.m_isAddChunk(true)
+    },
+    changeVariant() {
+      if (this.isModeEdit) {
+        this.variant = null
+      }
     }
   }
 }
@@ -67,19 +73,51 @@ export default {
 
 <style scoped lang="scss">
 .start-chunk {
+  padding: 0 12px;
+
+  &-wrapper {
+    position: relative;
+    height: 500px;
+    @media (max-width: 1320px) {
+      height: 450px;
+    }
+    @media (max-width: 1180px) {
+      height: 400px;
+    }
+    @media (max-width: 876px) {
+      height: 350px;
+    }
+    @media (max-width: 600px) {
+      height: 300px;
+    }
+    @media (max-width: 450px) {
+      height: 250px;
+    }
+  }
+
   &-gradient {
 
   }
+
   &__v1 {
     position: absolute;
     left: 60px;
     bottom: 80px;
+    @media (max-width: 1320px) {
+      left: 40px;
+      bottom: 50px;
+    }
+    @media (max-width: 700px) {
+      left: 20px;
+      bottom: 30px;
+    }
     &-date {
       margin-bottom: 10px;
       margin-top: 100px;
       color: #b61117;
       font-weight: bold;
     }
+
     &-title {
       margin-bottom: 20px;
       font-size: 28px;
@@ -90,6 +128,7 @@ export default {
       display: -webkit-box;
       overflow: hidden;
     }
+
     &-description {
       font-size: 16px;
       color: #313030;
@@ -106,6 +145,7 @@ export default {
     height: 400px;
     justify-content: center;
     text-align: center;
+
     &-date {
       margin-bottom: 20px;
       margin-top: 60px;
@@ -113,6 +153,7 @@ export default {
       font-size: 20px;
       font-weight: bold;
     }
+
     &-title {
       margin-bottom: 30px;
       font-size: 28px;
@@ -124,6 +165,7 @@ export default {
       overflow: hidden;
       line-height: 30px;
     }
+
     &-description {
       font-size: 16px;
       color: #313030;

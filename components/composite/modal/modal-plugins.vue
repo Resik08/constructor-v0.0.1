@@ -40,7 +40,7 @@
                 <div class="modal-plugins__image-wrapper" v-if="urlImage ||baseImage">
                   <img class="img" :src="urlImage ? urlImage : baseImage" alt="Картинка">
                 </div>
-                {{ urlImage }}
+
               </div>
               <!-- дропзона для слайдера-->
               <div class="modal-plugins__slider" v-if="changeType === 'slider'" @drop="handleFilesDrop"
@@ -168,7 +168,7 @@ export default {
       }
       else if (this.changeType === 'slider') {
         if (this.urlImages.length + this.baseImages.length >=4) {
-          this.$set(this.plugin, 'slider', [...this.baseImages, ...this.urlImages])
+          this.$set(this.plugin, 'data', [...this.baseImages, ...this.urlImages])
         }
       }
       this.$set(this.plugin, 'type', this.changeType)

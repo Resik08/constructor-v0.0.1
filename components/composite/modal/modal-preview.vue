@@ -51,13 +51,34 @@ export default {
   z-index: 9;
 
   &__body {
-    width: 80%;
+    max-width: 1400px;
     background: wheat;
     padding: 50px;
+    margin: 0 12px;
+    @media (max-width: 1440px) {
+      max-width: 1120px;
+    }
+    @media (max-width: 960px) {
+      padding: 25px;
+    }
+    @media (max-width: 584px) {
+      padding: 5px;
+    }
+
+
 
     &-title {
       font-size: 24px;
       margin-bottom: 20px;
+      @media (max-width: 1440px) {
+        font-size: 20px;
+      }
+      @media (max-width: 960px) {
+        font-size: 18px;
+      }
+      @media (max-width: 600px) {
+        font-size: 16px;
+      }
     }
 
     &-grid {
@@ -65,12 +86,21 @@ export default {
       grid-template-columns: repeat(3, 1fr);
       gap: 30px;
       margin: 10px;
+      @media (max-width: 1120px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (max-width: 806px) {
+        grid-template-columns: repeat(1, 1fr);
+      }
     }
 
     &-preview {
       padding: 20px;
       border: 4px solid #777777;
       cursor: pointer;
+      @media (max-width: 1440px) {
+        padding: 10px;
+      }
 
       &-active {
         border: 4px solid green;
@@ -81,6 +111,9 @@ export default {
   &-separator {
     border: 1px dotted #777777;
     padding: 30px;
+    @media (max-width: 584px) {
+      padding: 10px;
+    }
   }
 
   &-btn {

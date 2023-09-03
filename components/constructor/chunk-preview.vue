@@ -1,5 +1,5 @@
 <template>
-  <div class="chunk-preview">
+  <div class="chunk-preview" @click="editChunk" >
     <start-chunk v-if="indexChunk === 0"
                  :is-mode-edit="isModeEdit"
                  :date="chunk.date"
@@ -25,12 +25,11 @@
             </label>
           </div>
         </div>
-        <div class="chunk-preview-grid">
+        <div class="chunk-preview-grid" :class="{'chunk-preview-grid-height': chunkLocal.isNew}">
 
 
           <div v-for="(column, columnIndex) in chunkLocal.columns"
                :class="getColumnsClass(chunkLocal.columnCount, columnIndex)">
-
             <div class="chunk-preview-plugins" @click="editPlugin(columnIndex, plugin, chunkLocal.isNew, pluginIndex)"
                  v-for="(plugin, pluginIndex) in column"
                  :class="getPluginsClass(plugin.type, chunkLocal.columnCount, columnIndex)">
@@ -44,11 +43,37 @@
 
 
               <template v-if="plugin.type === 'img'">
-                <img class="img" :src="plugin.data" alt="">
+                <img class="img" style="margin-bottom: 36px;" :src="plugin.data" alt="">
               </template>
 
               <div class="pl-list" v-if="plugin.type === 'list'" v-html="plugin.data"/>
 
+              <div v-if="plugin.type === 'slider'">
+                <carousel
+                  :slider-id="'slider-' +  columnIndex + pluginIndex"
+                  :items="plugin.data"
+                  component-nav-ext="nav-ext-base"
+                  component-slide="slide-base"
+                  :options="{
+                          grabCursor: true,
+                          slidesPerView: 2,
+                          spaceBetween: 14,
+                         loop: true,
+                         breakpoints: {
+
+                      800: {
+                          spaceBetween: 24,
+                          slidesPerView: 3,
+                      },
+
+                      1300: {
+                   spaceBetween: 28,
+                    slidesPerView: 4,
+                   }
+      }
+                        }"
+                />
+              </div>
             </div>
             <!--кнопка добавления-->
             <div class="g-pos-1-12 chunk-preview-add-plugin" @click="addPlugin(columnIndex)"
@@ -61,7 +86,7 @@
 
         </div>
         <div v-if="chunkLocal.isNew && chunkLocal.columns.length">
-          <div class="chunk-preview-complete" @click="finishTheBlock"
+          <div class="chunk-preview-complete" @click.stop="finishTheBlock"
                v-if="chunkLocal.columnCount === 1 ? chunkLocal.columns[0].length : chunkLocal.columns[0].length && chunkLocal.columns[1].length">
             Завершить блок
           </div>
@@ -87,11 +112,12 @@
 import StartChunk from "@/components/constructor/modules/tools/start-chunk.vue";
 import ModalPlugins from "@/components/composite/modal/modal-plugins.vue";
 import ModalPreview from "@/components/composite/modal/modal-preview.vue";
-import { mapMutations } from "vuex";
+import { mapGetters, mapMutations } from "vuex";
+import carousel from "@/components/constructor/carousel/carousel.vue";
 
 export default {
   name: "chunk-preview",
-  components: {ModalPreview, ModalPlugins, StartChunk},
+  components: {ModalPreview, ModalPlugins, StartChunk, carousel},
   props: {
     chunk: Object,
     indexChunk: Number,
@@ -114,6 +140,9 @@ export default {
     pluginIndexEdit: null
   }),
   computed: {
+    ...mapGetters({
+      g_clientWidth: 'resize/g_clientWidth'
+    }),
     borderStyle() {
       return {
         border: this.chunkLocal.isNew ? '1px dotted' : 'none',
@@ -134,8 +163,13 @@ export default {
   },
   methods: {
     ...mapMutations({
-      m_isAddChunk: 'constructor/m_isAddChunk',
+      m_isAddChunk: 'constructorStore/m_isAddChunk',
     }),
+    editChunk() {
+      if (this.isModeEdit) {
+        this.chunkLocal.isNew = true
+      }
+    },
     addPlugin(columnIndex) {
       this.editObg = {}
       this.indexColumn = columnIndex
@@ -193,6 +227,13 @@ export default {
         'g-pos-1-6': columnCount === 2 && columnIndex === 0,
         'g-pos-7-6': columnCount === 2 && columnIndex === 1,
       }
+      if (this.g_clientWidth < 1140) {
+        columnClass = [
+          // всегда одна колонка
+          'grid-column-1',
+          'g-pos-1-12',
+        ]
+      }
 
       return columnClass
     },
@@ -212,7 +253,22 @@ export default {
         'g-pos-7-6': type === 'btn' && cCount === 2 && cIndex === 1,
         'g-pos-2-4': (type === 'title' || type === 'text' || type === 'list') && cCount === 2 && cIndex === 1,
       }
-      console.log(pluginsClass)
+      if (this.g_clientWidth > 960 && this.g_clientWidth < 1140) {
+        // всегда одна колонка
+        pluginsClass = {
+          'g-pos-3-8': type !== 'slider',
+          'g-pos-1-12': type === 'slider',
+        }
+      }
+
+      if (this.g_clientWidth <= 960) {
+        // всегда одна колонка
+        pluginsClass = {
+          'g-pos-2-10': type !== 'slider',
+          'g-pos-1-12': type === 'slider',
+        }
+      }
+
       return pluginsClass
 
     },
@@ -225,11 +281,14 @@ export default {
 }
 </script>
 
-<style  lang="scss">
+<style lang="scss">
 .chunk-preview {
+  margin-bottom: 86px;
+
   &-plugins {
     position: relative;
   }
+
   &-grid {
     display: grid;
     grid-template-rows: min-content;
@@ -237,7 +296,14 @@ export default {
     column-gap: 36px;
     row-gap: 40px;
     grid-auto-rows: max-content;
-    min-height: 200px;
+
+    &-height {
+      min-height: 200px;
+    }
+    @media (max-width: 500px) {
+      display: block;
+
+    }
 
     &-column-2 {
       display: grid;
@@ -246,7 +312,11 @@ export default {
       column-gap: 36px;
       row-gap: 40px;
       grid-auto-rows: max-content;
-
+      @media (max-width: 500px) {
+        display: block;
+        margin-bottom: 30px;
+        margin-top: 30px;
+      }
     }
 
     &-column-1 {
@@ -256,6 +326,11 @@ export default {
       column-gap: 36px;
       row-gap: 40px;
       grid-auto-rows: max-content;
+      @media (max-width: 500px) {
+        display: block;
+        margin-bottom: 30px;
+        margin-top: 30px;
+      }
     }
 
 
@@ -272,9 +347,14 @@ export default {
     }
   }
 
+
   &__blocks {
     border: 1px dotted;
     padding: 40px;
+    @media (max-width: 1600px) {
+      padding: 0px;
+      margin: 10px;
+    }
   }
 
   &__edit {
@@ -309,8 +389,16 @@ export default {
     justify-content: center;
     align-items: center;
   }
+
   &-complete {
-    text-align: right;
+    margin-left: auto;
+    padding: 5px;
+    cursor: pointer;
+    background: #39c0af;
+    width: fit-content;
+    margin-top: 10px;
+    border-radius: 6px;
+    color: #1f6c1f;
   }
 }
 
@@ -320,6 +408,13 @@ export default {
   font-size: 16px;
   line-height: 24px;
   color: #1F1F1F;
+  margin-bottom: 36px;
+  @media (max-width: 960px) {
+    font-size: 14px;
+  }
+  @media (max-width: 500px) {
+    font-size: 12px;
+  }
 
 }
 
@@ -329,11 +424,19 @@ export default {
   font-size: 28px;
   color: #1F1F1F;
   line-height: 36px;
+  margin-bottom: 36px;
+  @media (max-width: 960px) {
+    font-size: 22px;
+  }
+  @media (max-width: 500px) {
+    font-size: 18px;
+  }
 
 }
 
 .pl-list {
   line-height: 30px;
+  margin-bottom: 36px;
 }
 
 ul {
@@ -357,4 +460,5 @@ ul {
   }
 
 }
+
 </style>
