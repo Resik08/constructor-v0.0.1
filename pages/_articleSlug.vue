@@ -1,6 +1,6 @@
 <template>
   <main  class="container">
-    <div v-if="article && Object.keys(article).find(el => el === 'chunks')">
+    <div style="margin-top: 50px" v-if="article && Object.keys(article).find(el => el === 'chunks')">
       <div v-for='(chunk, indexChunk) in article.chunks'>
 
         <start-chunk v-if="indexChunk === 0"

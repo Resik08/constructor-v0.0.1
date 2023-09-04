@@ -9,13 +9,12 @@
         <div class="modal-container__content-scroll">
           <div class="container">
             <div class="modal-container__content-form">
-              {{ !g_isShowEdit ? 'Режим создания статьи' : 'Режим редактирования статьи' }}
+              Создание/редактирование статьи
             </div>
-            <div style="text-align: center; margin-bottom: 15px">
-              В случае ошибки во фрагменте или блоке, всегда можно вернуться к нему кликом на него
-            </div>
-            <create-article v-if="!g_isShowEdit" @close="closeModal"/>
-            <edit-article v-if="g_isShowEdit"/>
+
+            <edit-article @changeArticle="changeArticle($event)" v-if="g_isShowEdit "/>
+            <create-article  v-if="!g_isShowEdit" :article-from-base="article" @close="closeModal"/>
+            {{ g_isShowEdit }}
           </div>
         </div>
       </div>
@@ -33,15 +32,17 @@ export default {
   components: {EditArticle, CreateArticle},
   data() {
     return {
+      article:{},
       isShowModal: false,
       reverseAnimation: false,
+
     };
   },
   computed: {
     ...mapGetters({
       g_modalCreate: 'control/g_modalCreate',
       g_isCloseConstructor: 'control/g_isCloseConstructor',
-      g_isShowEdit: 'control/g_isShowEdit'
+      g_isShowEdit: 'control/g_isShowEdit',
     })
   },
   created() {
@@ -59,7 +60,8 @@ export default {
   methods: {
     ...mapMutations({
       m_modalCreate: 'control/m_modalCreate',
-      m_isCloseConstructor: 'control/m_isCloseConstructor'
+      m_isCloseConstructor: 'control/m_isCloseConstructor',
+      m_isShowEdit: 'control/m_isShowEdit',
     }),
     closeModal() {
       this.m_isCloseConstructor(true)
@@ -67,7 +69,10 @@ export default {
       this.reverseAnimation = true
       const delay = async (ms) => await new Promise(resolve => setTimeout(resolve, ms))
       delay(600).then(() => this.m_modalCreate(false))
-
+    },
+    changeArticle(event) {
+      this.article = event
+      this.m_isShowEdit(false)
     }
   }
 };

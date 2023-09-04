@@ -49,7 +49,10 @@ export default {
   },
   mounted() {
     this.article = this.startArticle;
+    this.start = true
+    console.log("я был в начале")
     if (!('chunks' in this.article)) {
+      console.log("я был в не в начале")
       let obj = {
         id: 0,
         date: this.article.date,

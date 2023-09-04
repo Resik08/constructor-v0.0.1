@@ -4,6 +4,9 @@
       <div  v-if="step ===1">Начните создавать статью или передите в "Режим редактирования" для удаления и
         редактирования существующих статей</div>
     </h2>
+    <div v-if="step ===2" style="text-align: center; margin: 15px 0">
+      В случае ошибки во фрагменте или блоке, всегда можно вернуться к нему кликом на него
+    </div>
     <construct-preview v-if="step === 1" @article="gettingAnArticle($event)" @close="$emit('close')"/>
     <construct-article @addChunk="article.chunks.push({id:article.chunks.length})"
                        :start-article="article" v-if="step === 2"/>
@@ -18,26 +21,25 @@ import ConstructArticle from "@/components/constructor/modules/steps/construct-a
 export default {
   name: "create-article",
   components: {ConstructArticle, ConstructPreview},
+  props: {
+    articleFromBase: Object
+  },
   data: () => ({
     article: {},
     step: 1
   }),
+  mounted() {
+    if (Object.keys(this.articleFromBase).length) {
+      this.article = this.articleFromBase
+      console.log(this.articleFromBase)
+      this.step = 2
+    }
+  },
   methods: {
     gettingAnArticle(event) {
       this.article = event
-      this.step++
+      this.step = 2
     },
-    nextStep(event) {
-      switch (event) {
-        case 'back' :
-          return this.step = 1
-        case 'cansel':
-          return this.$emit('close')
-        case 'ready':
-          return this.step = 3
-      }
-
-    }
 
   }
 
