@@ -29,9 +29,9 @@ export default {
     step: 1
   }),
   mounted() {
+    console.log(1)
     if (Object.keys(this.articleFromBase).length) {
       this.article = this.articleFromBase
-      console.log(this.articleFromBase)
       this.step = 2
     }
   },

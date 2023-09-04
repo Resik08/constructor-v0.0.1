@@ -48,7 +48,7 @@
 
               <div class="pl-list" v-if="plugin.type === 'list'" v-html="plugin.data"/>
 
-              <div v-if="plugin.type === 'slider'">
+              <div class="pl-slider" v-if="plugin.type === 'slider'">
                 <carousel
                   :slider-id="'slider-' +  columnIndex + pluginIndex"
                   :items="plugin.data"
@@ -74,7 +74,6 @@
                 />
               </div>
             </div>
-            <!--кнопка добавления-->
             <div class="g-pos-1-12 chunk-preview-add-plugin" @click="addPlugin(columnIndex)"
                  v-if="column.length<2 && chunkLocal.isNew ">
               <div>Начать заполнение</div>
@@ -432,6 +431,9 @@ export default {
     font-size: 18px;
   }
 
+}
+.pl-slider {
+  margin-bottom: 36px;
 }
 
 .pl-list {

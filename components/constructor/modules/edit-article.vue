@@ -48,16 +48,12 @@ export default {
     changeArticle(article) {
       this.articleId = article.id
       this.article = article
-
-
     },
 
     handleInputChange() {
-      console.log('Введен текст:', this.searchText);
+      let arr = [...this.g_articles]
       if (this.searchText.length > 2) {
-        const filteredArticles = this.g_articles.filter(article => {
-          // Проверяем, соответствует ли article.title или article.description
-          // введенному тексту (this.searchText)
+        const filteredArticles = arr.filter(article => {
           return (
             article.title.indexOf(this.searchText) !== -1 ||
             article.description.indexOf(this.searchText) !== -1
@@ -66,7 +62,7 @@ export default {
         this.searchArticles = filteredArticles;
         this.isShow = true;
       } else {
-        this.searchArticles = []; // Очищаем массив, если введенный текст пустой
+        this.searchArticles = [];
         this.isShow = false;
       }
     },
@@ -83,6 +79,10 @@ export default {
 <style scoped lang="scss">
 .edit-article {
   padding: 0 24px;
+  @media (max-width: 500px) {
+    padding: 0 12px;
+
+  }
 
   &-title {
     max-width: 700px;
@@ -123,6 +123,10 @@ export default {
     margin: 50px auto 0 auto;
     width: 50%;
     height: 100%;
+    @media (max-width: 960px) {
+      width: 100%;
+
+    }
   }
 
 

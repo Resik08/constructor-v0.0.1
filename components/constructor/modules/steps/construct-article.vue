@@ -6,10 +6,10 @@
                          :is-mode-edit="true"
                          :key='chunkIndex'
                          :chunk="chunk"
-                         :indexChunk="chunkIndex"
-         />
+                         :indexChunk="chunkIndex"/>
 
        </div>
+
     </div>
     <div v-if="g_isAddChunk" @click="addNewChunk" class="construct-article__add">
       <div style="text-align: center">
@@ -21,7 +21,9 @@
     </div>
     <div style="display:flex; justify-content: right">
 
-      <div class="construct-article-add-articles container" @click="addArticles()" v-if="article.chunks.length > 2" >Завершить статью</div>
+      <div class="construct-article-add-articles container" @click="addArticles()" v-if="article.chunks.length > 2" >
+        {{!g_isEditMode ? 'Завершить статью' : 'Сохранить изменения'}}
+      </div>
     </div>
 
   </div>
@@ -40,21 +42,26 @@ export default {
   data: () => ({
     article: {},
     start: false,
-    isNewChunk: true
+
   }),
   computed: {
     ...mapGetters({
-      g_isAddChunk: 'constructorStore/g_isAddChunk'
+      g_isAddChunk: 'constructorStore/g_isAddChunk',
+      g_articles: 'articles/g_articles',
+      g_isEditMode: 'control/g_isEditMode',
     })
   },
   mounted() {
-    this.article = this.startArticle;
-    this.start = true
-    console.log("я был в начале")
-    if (!('chunks' in this.article)) {
-      console.log("я был в не в начале")
+    console.log(3)
+
+
+
+    if (!('chunks' in this.startArticle)) {
+      this.article= this.startArticle
+      console.log(4)
+      this.article.id = this.g_articles.length
       let obj = {
-        id: 0,
+        id: this.g_articles.length ,
         date: this.article.date,
         title: this.article.title,
         description: this.article.description,
@@ -63,12 +70,23 @@ export default {
       };
       this.$set(this.article, 'chunks', [obj]);
     }
+    else {
+      if (Object.keys(this.startArticle).length) {
+        let obj = copy(this.startArticle)
+        this.article = obj;
+        this.start = true
+        this.m_isEditMode(true)
+        console.log(6)
+      }
+    }
 
   },
   methods: {
     ...mapMutations({
       m_isAddChunk: 'constructorStore/m_isAddChunk',
       m_isCloseConstructor: 'control/m_isCloseConstructor',
+      m_isEditMode: 'control/m_isEditMode',
+      m_replaceArticle: 'articles/m_addNewArticle',
     }),
     ...mapActions({
       a_addArticle: 'articles/a_addArticle'
@@ -76,7 +94,7 @@ export default {
     addNewChunk() {
 
       this.m_isAddChunk(false)
-      this.isNewChunk = false
+
       if (this.start) {
         this.$emit('addChunk')
       }
@@ -88,9 +106,16 @@ export default {
       this.article.chunks.forEach(chunk => {
         chunk.isNew = false;
       });
-      this.a_addArticle(this.article)
+      if (this.g_isEditMode) {
+     this.m_replaceArticle(this.article)
+      }
+      else {
+        this.a_addArticle(this.article)
+        this.m_isAddChunk(true)
+      }
       this.m_isCloseConstructor(true)
-      this.m_isAddChunk(true)
+
+
     }
   }
 }

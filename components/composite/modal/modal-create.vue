@@ -14,7 +14,7 @@
 
             <edit-article @changeArticle="changeArticle($event)" v-if="g_isShowEdit "/>
             <create-article  v-if="!g_isShowEdit" :article-from-base="article" @close="closeModal"/>
-            {{ g_isShowEdit }}
+
           </div>
         </div>
       </div>

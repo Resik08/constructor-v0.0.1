@@ -12,6 +12,12 @@ export const mutations = {
   },
   m_addNewArticle(state, newArticle) {
     state.articles.unshift(newArticle)
+  },
+  m_replaceArticle(state, newArticle) {
+  let index = state.articles.findIndex(el => el.id === newArticle.id)
+    if (index !== -1) {
+      state.articles[index] = newArticle
+    }
   }
 }
 export const actions = {
@@ -24,7 +30,7 @@ export const actions = {
     if (state.articles.length === 0) {
       await dispatch('a_uploadArticles')
     }
-    return state.articles.find((article) =>  article.slug === slug) || null
+    return state.articles.find((article) => article.slug === slug) || null
   },
   a_addArticle({state, commit}, newArticle) {
     commit('m_addNewArticle', newArticle)

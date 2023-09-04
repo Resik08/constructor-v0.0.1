@@ -91,6 +91,7 @@ export default {
     },
     processed() {
       if (Object.keys(this.article).length === 5 && !this.isAvailability) {
+        this.article.slug = this.article.slug.replace(/\//g, "");
         this.$emit('article', this.article)
       }
     }

@@ -27,7 +27,7 @@ export default {
   computed: {
     ...mapGetters({
       g_modalCreate: 'control/g_modalCreate',
-      g_isShowEdit: 'control/g_isShowEdit'
+      g_isShowEdit: 'control/g_isShowEdit',
     })
   },
   methods: {
@@ -36,6 +36,7 @@ export default {
       m_isCloseConstructor: 'control/m_isCloseConstructor',
       m_isShowEdit: 'control/m_isShowEdit',
       m_isAddChunk: 'constructorStore/m_isAddChunk',
+      m_isEditMode: 'control/m_isEditMode',
     }),
     toggleViewMode() {
       if (this.$route.path !== '/') {
@@ -49,6 +50,7 @@ export default {
     closeConstruct() {
       this.m_isCloseConstructor(true)
       this.m_isAddChunk(true)
+      this.m_isEditMode(false)
 
 
 

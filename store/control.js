@@ -2,7 +2,7 @@ export const state = () => ({
   modalCreate: false,
   isCloseConstructor: true,
   isShowEdit: false,
-
+  isEditMode: false
 })
 export const getters = {
   g_modalCreate: (state) => {
@@ -13,6 +13,9 @@ export const getters = {
   },
   g_isShowEdit: (state) => {
     return state.isShowEdit
+  },
+  g_isEditMode: (state) => {
+    return state.isEditMode
   },
 }
 
@@ -26,6 +29,9 @@ export const mutations = {
   },
   m_isShowEdit(state, payload) {
     state.isShowEdit = payload
+  },
+  m_isEditMode(state, payload) {
+    state.isEditMode = payload
   },
 
 }
